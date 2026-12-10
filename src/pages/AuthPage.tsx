@@ -118,37 +118,39 @@ const AuthPage = () => {
 
   // Render a beautiful custom auth form
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 flex items-center justify-center p-2 sm:p-4">
-      <div className="w-full max-w-sm sm:max-w-md">
-        {/* Header */}
-        <div className="text-center mb-4 sm:mb-8">
-          <div className="mx-auto w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-slate-600 to-slate-800 rounded-2xl flex items-center justify-center mb-3 sm:mb-4">
-            <span className="text-white text-lg sm:text-2xl font-bold">AK</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-1 sm:mb-2">
-            Welcome to AntiQkart
+    <div className="min-h-screen bg-[#F6F7F2] flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
+          <img
+            src="/logo.png"
+            alt="AntiqKart"
+            className="mx-auto w-14 h-14 rounded-full object-cover shadow-[var(--shadow-card)] mb-4"
+          />
+          <span className="font-hand text-2xl font-bold text-[#15803D] block">
+            {isSignUp ? "join the community" : "welcome back"}
+          </span>
+          <h1 className="text-3xl font-display font-extrabold text-[#0F172A] mb-1.5">
+            AntiqKart
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base">
+          <p className="text-[#526058] text-sm sm:text-base">
             {isSignUp ? "Create your account" : "Sign in to your account"}
           </p>
         </div>
 
-        {/* Auth Card */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-4 sm:p-6 md:p-8">
+        <div className="bg-white rounded-2xl shadow-[var(--shadow-dock)] p-6 sm:p-8">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+            <div className="mb-6 p-4 bg-[#FEE2E2] text-[#DC2626] rounded-[18px] text-sm font-medium">
               {error}
             </div>
           )}
 
-          {/* Google Sign In */}
           <button
             onClick={handleGoogleAuth}
             disabled={googleLoading || authLoading}
-            className="w-full mb-4 sm:mb-6 bg-white border-2 border-gray-200 text-gray-700 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2 sm:gap-3 font-medium shadow-sm text-sm sm:text-base"
+            className="w-full min-h-[50px] mb-6 bg-[#EDF1EA] text-[#0F172A] py-3 px-4 rounded-[18px] hover:bg-[#DCFCE7] hover:text-[#15803D] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition-colors disabled:opacity-50 flex items-center justify-center gap-3 font-display font-semibold text-sm cursor-pointer"
           >
             {googleLoading ? (
-              <div className="w-5 h-5 border-2 border-gray-300 border-t-gray-700 rounded-full animate-spin"></div>
+              <div className="w-5 h-5 rounded-full bg-[#15803D]/20 animate-pulse" />
             ) : (
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path
@@ -172,30 +174,23 @@ const AuthPage = () => {
             Continue with Google
           </button>
 
-          {/* Divider */}
-          <div className="relative my-4 sm:my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200"></div>
-            </div>
-            <div className="relative flex justify-center text-xs sm:text-sm">
-              <span className="px-3 sm:px-4 bg-white text-gray-500">
-                Or continue with email
-              </span>
-            </div>
+          <div className="my-5 text-center">
+            <span className="px-4 py-1.5 rounded-full bg-[#F6F7F2] text-xs font-medium text-[#526058]">
+              Or continue with email
+            </span>
           </div>
 
-          {/* Email/Password Form */}
-          <form onSubmit={handleAuth} className="space-y-4 sm:space-y-5">
+          <form onSubmit={handleAuth} className="space-y-4">
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
+                className="block text-xs font-bold text-[#0F172A] mb-1.5"
               >
                 Email address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-2.5 sm:pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <Mail className="h-4 w-4 text-[#526058]" />
                 </div>
                 <input
                   type="email"
@@ -203,7 +198,7 @@ const AuthPage = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full pl-8 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 text-sm sm:text-base"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-[18px] bg-[#EDF1EA] text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 focus:bg-[#F6F7F2] transition-all text-sm"
                   placeholder="Enter your email"
                 />
               </div>
@@ -212,13 +207,13 @@ const AuthPage = () => {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
+                className="block text-xs font-bold text-[#0F172A] mb-1.5"
               >
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-2.5 sm:pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400" />
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <Lock className="h-4 w-4 text-[#526058]" />
                 </div>
                 <input
                   type={showPassword ? "text" : "password"}
@@ -226,18 +221,18 @@ const AuthPage = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full pl-8 sm:pl-10 pr-10 sm:pr-12 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 text-sm sm:text-base"
+                  className="w-full pl-11 pr-11 py-3.5 rounded-[18px] bg-[#EDF1EA] text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 focus:bg-[#F6F7F2] transition-all text-sm"
                   placeholder="Enter your password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-2.5 sm:pr-3 flex items-center"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400 hover:text-gray-600" />
+                    <EyeOff className="h-4 w-4 text-[#526058] hover:text-[#0F172A]" />
                   ) : (
-                    <Eye className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400 hover:text-gray-600" />
+                    <Eye className="h-4 w-4 text-[#526058] hover:text-[#0F172A]" />
                   )}
                 </button>
               </div>
@@ -246,27 +241,21 @@ const AuthPage = () => {
             <button
               type="submit"
               disabled={authLoading || googleLoading}
-              className="w-full bg-gradient-to-r from-slate-600 to-slate-800 text-white py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl hover:from-slate-700 hover:to-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 disabled:opacity-50 transition-all duration-200 font-medium shadow-lg text-sm sm:text-base"
+              className="w-full min-h-[52px] bg-[#15803D] text-white py-3 px-4 rounded-[18px] hover:bg-[#166534] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/20 disabled:opacity-50 transition-colors font-display font-bold text-sm cursor-pointer mt-2"
             >
-              {authLoading ? (
-                <div className="flex items-center justify-center gap-2">
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  Loading...
-                </div>
-              ) : isSignUp ? (
-                "Create Account"
-              ) : (
-                "Sign In"
-              )}
+              {authLoading
+                ? "Please wait..."
+                : isSignUp
+                  ? "Create Account"
+                  : "Sign In"}
             </button>
           </form>
 
-          {/* Toggle Sign In/Up */}
-          <div className="mt-4 sm:mt-6 text-center">
+          <div className="mt-6 text-center">
             <button
               type="button"
               onClick={() => setIsSignUp(!isSignUp)}
-              className="text-slate-600 hover:text-slate-800 text-xs sm:text-sm font-medium transition-colors duration-200"
+              className="text-[#526058] hover:text-[#15803D] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               {isSignUp
                 ? "Already have an account? Sign in"
@@ -275,8 +264,7 @@ const AuthPage = () => {
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="text-center mt-4 sm:mt-8 text-xs sm:text-sm text-slate-500 px-2">
+        <div className="text-center mt-6 text-xs text-[#526058] px-2">
           By continuing, you agree to our Terms of Service and Privacy Policy
         </div>
       </div>

@@ -1,84 +1,61 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 
 const Hero = () => {
-  // Handles search overlay opening
   const handleSearchClick = () => {
     window.dispatchEvent(new CustomEvent("open-search-overlay"));
   };
 
   return (
-    <section className="relative bg-gray-50 overflow-hidden">
-      {/* Background Pattern */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            'url(\'data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23a0aec0" fill-opacity="0.4"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\')',
-        }}
-      ></div>
-      <div className="relative max-w-4xl mx-auto px-3 sm:px-3 lg:px-8 py-20 md:py-28 text-center z-10">
-        <motion.h1
-          className="text-4xl lg:text-6xl font-serif font-extrabold leading-tight"
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-        >
-          <span className="text-slate-900">Discover the </span>
-          <span className="text-amber-600">Soul</span>
-          <span className="text-slate-900"> of Indian </span>
-          <span className="text-amber-600">Artistry</span>
-        </motion.h1>
-        <motion.p
-          className="mt-4 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
-        >
-          Your curated guide to authentic handicrafts, from the heart of every
-          state.
-        </motion.p>
+    <section className="bg-[#F6F7F2] min-h-[calc(100svh-5rem)] flex items-center justify-center py-12">
+      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <motion.div
-          className="mt-8 max-w-xl mx-auto w-full"
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 8, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.6, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
-          <button
-            onClick={handleSearchClick}
-            className="group w-full flex items-center text-left bg-white border border-gray-200 rounded-full px-2 py-2 shadow-sm hover:ring-2 hover:ring-slate-800 transition-all"
-          >
-            <span className="flex-grow text-gray-500 pl-4 pr-2">
-              {/* --- THIS IS THE CHANGE --- */}
-              <span className="hidden sm:inline">
-                Search for 'Madhubani Painting' or 'Pashmina'...
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-[#0F172A] leading-[1.12] tracking-tight">
+            Discover the Soul of Indian Artistry
+          </h1>
+
+          <p className="mt-4 text-base sm:text-lg text-[#526058] max-w-xl mx-auto leading-relaxed">
+            Authentic handicrafts and antiques curated from master artisans
+            across India.
+          </p>
+
+          <div className="mt-8 max-w-lg mx-auto">
+            <button
+              onClick={handleSearchClick}
+              className="group w-full flex items-center text-left bg-white rounded-[20px] p-2 shadow-[var(--shadow-card)] hover:shadow-[0_10px_28px_rgba(15,23,42,0.08)] active:scale-[0.99] transition-all cursor-pointer"
+            >
+              <span className="pl-3 pr-2 text-[#526058] flex items-center gap-3 flex-grow text-sm sm:text-base">
+                <Search size={18} className="text-[#15803D] flex-shrink-0" />
+                <span className="truncate">
+                  Search crafts, states, or collections...
+                </span>
               </span>
-              <span className="sm:hidden">Search for handicrafts...</span>
-            </span>
-            <span className="flex-shrink-0 bg-slate-800 text-white rounded-full p-3">
-              <Search size={20} />
-            </span>
-          </button>
-        </motion.div>
-        <motion.div
-          className="mt-6 flex flex-row items-center justify-center gap-3 sm:gap-4"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.8, ease: "easeOut" }}
-        >
-          <Link
-            to="/shop"
-            className="w-full sm:w-auto inline-block bg-slate-900 text-white font-semibold py-3 px-6 sm:px-8 rounded-full shadow-md hover:bg-slate-800 transition-transform hover:scale-105 text-sm sm:text-base"
-          >
-            Shop Now
-          </Link>
-          <Link
-            to="/states"
-            className="w-full sm:w-auto inline-block bg-white text-slate-800 font-semibold py-3 px-6 sm:px-8 rounded-full shadow-md border border-gray-200 hover:bg-gray-100 transition-colors text-sm sm:text-base"
-          >
-            Visit Your State
-          </Link>
+              <span className="flex-shrink-0 bg-[#15803D] text-white text-xs sm:text-sm font-display font-bold rounded-[14px] px-5 py-2.5 group-hover:bg-[#166534] transition-colors">
+                Search
+              </span>
+            </button>
+          </div>
+
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              to="/shop"
+              className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2 bg-[#15803D] text-white font-display font-bold px-7 rounded-[18px] hover:bg-[#166534] active:scale-[0.99] transition-all text-sm"
+            >
+              <span>Explore the Shop</span>
+              <ArrowRight size={17} />
+            </Link>
+            <Link
+              to="/states"
+              className="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center bg-[#EDF1EA] text-[#15803D] font-display font-semibold px-7 rounded-[18px] hover:bg-[#DCFCE7] active:scale-[0.99] transition-all text-sm"
+            >
+              Browse by State
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

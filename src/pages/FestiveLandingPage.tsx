@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import Layout from "../components/Layout";
 import { supabase } from "../lib/supabaseClient";
 import { ArrowRight } from "lucide-react";
@@ -34,29 +35,25 @@ const FestiveLandingPage = () => {
     fetchFestivals();
   }, []);
 
-  // --- NEW MINIMAL FESTIVAL CARD ---
   const FestivalCard = ({ festival }: { festival: Festival }) => (
     <Link
       to={`/festive-specials/${festival.slug}`}
-      className="group block rounded-xl overflow-hidden bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 border border-gray-200/80"
+      className="group block rounded-xl overflow-hidden bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] active:scale-[0.99]"
     >
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-[4/3] bg-[#EDF1EA] overflow-hidden">
         <img
           src={festival.banner_image}
           alt={festival.name}
-          className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
-      <div className="p-5">
-        <div className="flex justify-between items-center">
-          <h2 className="text-xl font-serif font-semibold text-slate-800">
+      <div className="p-4">
+        <div className="flex justify-between items-center gap-2">
+          <h2 className="text-base sm:text-lg font-display font-bold text-[#0F172A] truncate">
             {festival.name}
           </h2>
-          <div className="bg-gray-100 group-hover:bg-slate-800 p-2 rounded-full transition-colors duration-300">
-            <ArrowRight
-              size={18}
-              className="text-gray-500 group-hover:text-white transition-colors duration-300"
-            />
+          <div className="w-9 h-9 flex-shrink-0 rounded-full bg-[#EDF1EA] group-hover:bg-[#15803D] text-[#15803D] group-hover:text-white flex items-center justify-center transition-colors">
+            <ArrowRight size={16} />
           </div>
         </div>
       </div>
@@ -64,30 +61,39 @@ const FestiveLandingPage = () => {
   );
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <Layout>
-        <div className="py-20 text-center">
-          <h1 className="text-5xl md:text-6xl font-serif font-bold text-slate-900">
-            Festive Collections
-          </h1>
-          <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
-            Explore our curated collections for every celebration.
-          </p>
-        </div>
-        <div className="pb-20 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          {loading
-            ? Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[4/3] bg-gray-200 rounded-xl"></div>
-                  <div className="h-6 mt-4 bg-gray-200 rounded w-3/4"></div>
-                </div>
-              ))
-            : festivals.map((festival) => (
-                <FestivalCard key={festival.id} festival={festival} />
-              ))}
-        </div>
-      </Layout>
+      <main className="flex-grow">
+        <Layout>
+          <div className="py-14 md:py-16 text-center">
+            <span className="font-hand text-2xl font-bold text-[#D97706] block mb-1">
+              celebrate with craft
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold text-[#0F172A]">
+              Festive Collections
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-[#526058] max-w-2xl mx-auto">
+              Explore our curated collections for every celebration.
+            </p>
+          </div>
+          <div className="pb-16 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {loading
+              ? Array.from({ length: 6 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="bg-white rounded-xl p-3 shadow-[var(--shadow-card)] animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-[#EDF1EA] rounded-lg" />
+                    <div className="h-5 mt-3 bg-[#EDF1EA] rounded-full w-3/4" />
+                  </div>
+                ))
+              : festivals.map((festival) => (
+                  <FestivalCard key={festival.id} festival={festival} />
+                ))}
+          </div>
+        </Layout>
+      </main>
+      <Footer />
     </div>
   );
 };

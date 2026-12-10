@@ -1,57 +1,89 @@
 @import "tailwindcss";
 
-/* --- CUSTOM THEME VARIABLES --- */
-:root {
-  --bg-primary: #f8f5f2;
-  --text-primary: #433a34;
-  --text-secondary: #6b5e57;
-  --accent-primary: #d97706;
-  --accent-secondary: #bf4c3a;
-  --border-color: #d6cfcb;
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-serif: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-metric: "Space Grotesk", sans-serif;
 }
 
-/* --- GLOBAL RESET / LAYOUT FIXES --- */
-/* Prevent unwanted horizontal and vertical scrolling and right white bars */
+/* --- DESIGN.MD COLOR & ELEVATION TOKENS --- */
+:root {
+  --bg-canvas: #f6f7f2;
+  --bg-surface: #ffffff;
+  --bg-recessed: #edf1ea;
+  --text-primary: #0f172a;
+  --text-muted: #526058;
+
+  --accent-primary: #15803d;
+  --accent-secondary: #22c55e;
+  --accent-soft: #dcfce7;
+  --accent-warm: #d97706;
+  --accent-warm-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #0284c7;
+  --info-soft: #e0f2fe;
+
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.04);
+  --shadow-hero: 0 10px 24px rgba(21, 128, 61, 0.28);
+  --shadow-dock: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* --- GLOBAL RESET / LAYOUT --- */
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  /* hide both horizontal and vertical scrollbars */
-  overflow: hidden;
-  background-color: var(--bg-primary);
-  color: var(--text-secondary);
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure any scrollable inner elements do not show scrollbars */
-* {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* Hide WebKit-based scrollbars for all elements */
-*::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
-  display: none;
+.font-hand {
+  font-family: "Caveat", cursive;
 }
 
-/* --- FONT FALLBACKS (use Tailwind fontFamily in tailwind.config.js instead) */
-body {
-  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial;
+.font-metric {
+  font-family: "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Prefer utility classes for headings instead of overriding element styles.
-   If you need a default heading style, use a scoped helper to avoid surprising overrides. */
-.site-heading {
-  font-family: "Arvo", serif;
-  color: var(--text-primary);
+/* --- STACKED HERO CARD --- */
+.stacked-hero-card {
+  position: relative;
+  background: var(--accent-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hero);
 }
 
-/* --- SCROLLBAR HIDING UTILITY (keeps Tailwind utilities intact) --- */
+.stacked-hero-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  right: 18px;
+  height: 28px;
+  background: var(--accent-primary);
+  opacity: 0.28;
+  border-radius: 16px;
+  z-index: -1;
+}
+
+/* --- SCROLLBAR HIDING UTILITY --- */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -60,6 +92,38 @@ body {
   scrollbar-width: none;
 }
 
-.text-muted {
-  color: var(--text-secondary);
+/* --- SMOOTH PRICE SLIDER --- */
+.antiq-slider.rc-slider {
+  padding: 10px 0;
+  touch-action: none;
+}
+.antiq-slider .rc-slider-rail {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #edf1ea;
+}
+.antiq-slider .rc-slider-track {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #15803d;
+}
+.antiq-slider .rc-slider-handle {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  background-color: #15803d;
+  border: 3px solid #ffffff;
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: grab;
+}
+.antiq-slider .rc-slider-handle:hover,
+.antiq-slider .rc-slider-handle-dragging {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 6px rgba(21, 128, 61, 0.16), 0 3px 10px rgba(21, 128, 61, 0.35);
+  border-color: #ffffff !important;
+}
+.antiq-slider .rc-slider-handle:active {
+  cursor: grabbing;
 }

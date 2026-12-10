@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
+import HorizontalFadeScroll from "./HorizontalFadeScroll";
 
 interface Collection {
   id: string;
@@ -22,7 +24,7 @@ const Collections: React.FC<CollectionsProps> = ({ showAll = false }) => {
       let query = supabase.from("collections").select("id, name, image");
 
       if (!showAll) {
-        query = query.limit(8);
+        query = query.limit(12);
       }
 
       const { data, error } = await query;
@@ -39,22 +41,21 @@ const Collections: React.FC<CollectionsProps> = ({ showAll = false }) => {
   }, [showAll]);
 
   const CollectionCard = ({ collection }: { collection: Collection }) => (
-    // The width of the card is also important for consistent spacing
-    <div className="flex-shrink-0 w-48 md:w-56 text-center">
+    <div className="flex-shrink-0 w-48 sm:w-52 md:w-56 lg:w-auto">
       <Link
         to={`/collections/${collection.name
           .toLowerCase()
           .replace(/\s+/g, "-")}`}
-        className="group block"
+        className="group block bg-white rounded-xl p-2.5 shadow-[var(--shadow-card)] transition-all duration-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] active:scale-[0.99]"
       >
-        <div className="aspect-square bg-gray-100 rounded-xl overflow-hidden shadow-sm transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1">
+        <div className="aspect-square bg-[#EDF1EA] rounded-lg overflow-hidden">
           <img
             src={collection.image}
             alt={collection.name}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
-        <h3 className="mt-2 text-sm font-semibold text-slate-700 group-hover:text-rose-600 transition-colors truncate">
+        <h3 className="mt-3 px-1 text-sm font-display font-bold text-[#0F172A] group-hover:text-[#15803D] transition-colors truncate">
           {collection.name}
         </h3>
       </Link>
@@ -62,41 +63,44 @@ const Collections: React.FC<CollectionsProps> = ({ showAll = false }) => {
   );
 
   const SkeletonCard = () => (
-    <div className="flex-shrink-0 w-48 md:w-56 animate-pulse">
-      <div className="aspect-square bg-gray-200 rounded-xl"></div>
-      <div className="h-4 mt-2 bg-gray-200 rounded w-3/4 mx-auto"></div>
+    <div className="flex-shrink-0 w-48 sm:w-52 md:w-56 lg:w-auto bg-white rounded-xl p-2.5 shadow-[var(--shadow-card)] animate-pulse">
+      <div className="aspect-square bg-[#EDF1EA] rounded-lg" />
+      <div className="h-4 mt-3 bg-[#EDF1EA] rounded-full w-3/4" />
     </div>
   );
 
   return (
     <div className="relative z-10">
-      <div className="relative text-center mb-12 md:mb-16">
-        <div className="relative inline-block">
-          <div className="absolute -inset-4 bg-gradient-to-r from-rose-500/10 to-pink-500/10 rounded-3xl blur-xl"></div>
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900">
-              Handpicked Collections
-            </h2>
-            <p className="mt-2 text-slate-600">
-              Expertly curated for the discerning collector.
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-hand text-2xl font-bold text-[#15803D] block mb-0.5">
+            thoughtfully grouped
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold text-[#0F172A]">
+            Handpicked Collections
+          </h2>
+          <p className="mt-1.5 text-sm sm:text-base text-[#526058]">
+            Expertly curated themes for the discerning collector.
+          </p>
         </div>
+        <Link
+          to="/collections"
+          className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-[#EDF1EA] text-sm font-display font-bold text-[#15803D] hover:bg-[#DCFCE7] transition-colors flex-shrink-0 self-start sm:self-auto"
+        >
+          <span>View all collections</span>
+          <ArrowRight size={16} />
+        </Link>
       </div>
 
-      {/* --- THIS IS THE CORRECTED SECTION --- */}
-      {/* It now perfectly matches the structure from NewArrivals.tsx */}
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-        <div className="flex overflow-x-auto space-x-3 pb-4 px-4 sm:px-2 lg:px-8 scrollbar-hide">
-          {loading
-            ? Array.from({ length: 6 }).map((_, index) => (
-                <SkeletonCard key={index} />
-              ))
-            : collections.map((collection) => (
-                <CollectionCard key={collection.id} collection={collection} />
-              ))}
-        </div>
-      </div>
+      <HorizontalFadeScroll>
+        {loading
+          ? Array.from({ length: 12 }).map((_, index) => (
+              <SkeletonCard key={index} />
+            ))
+          : collections.map((collection) => (
+              <CollectionCard key={collection.id} collection={collection} />
+            ))}
+      </HorizontalFadeScroll>
     </div>
   );
 };

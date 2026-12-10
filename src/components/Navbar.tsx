@@ -2,11 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import {
   Search,
-  ShoppingCart, // Changed from Heart
+  ShoppingBag,
   Menu,
+  X,
   User,
   ChevronDown,
   ArrowRight,
+  LogOut,
 } from "lucide-react";
 import SearchOverlay from "./SearchOverlay";
 import { useCart } from "../hooks/useCart";
@@ -14,7 +16,6 @@ import { useUser } from "../hooks/useUser";
 import { supabase } from "../lib/supabaseClient";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Interfaces for dropdown content
 interface DropdownItem {
   id: string | number;
   name: string;
@@ -26,7 +27,6 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isExploreMenuOpen, setIsExploreMenuOpen] = useState(false);
 
-  // State for dropdown content
   const [states, setStates] = useState<DropdownItem[]>([]);
   const [collections, setCollections] = useState<DropdownItem[]>([]);
   const [festivals, setFestivals] = useState<DropdownItem[]>([]);
@@ -36,7 +36,6 @@ const Navbar = () => {
   const navigate = useNavigate();
   const exploreMenuRef = useRef<HTMLDivElement>(null);
 
-  // Fetch data for the explore dropdown
   useEffect(() => {
     const fetchDropdownData = async () => {
       const [statesRes, collectionsRes, festivalsRes] = await Promise.all([
@@ -68,7 +67,6 @@ const Navbar = () => {
     fetchDropdownData();
   }, []);
 
-  // Effect for closing menus on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -82,7 +80,6 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Open search overlay event listener
   useEffect(() => {
     const handleOpenSearch = () => setIsSearchOpen(true);
     window.addEventListener("open-search-overlay", handleOpenSearch);
@@ -90,7 +87,6 @@ const Navbar = () => {
       window.removeEventListener("open-search-overlay", handleOpenSearch);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "auto";
   }, [isMobileMenuOpen]);
@@ -105,8 +101,8 @@ const Navbar = () => {
   const mainNavItems = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/shop" },
-    { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const DropdownColumn = ({
@@ -120,17 +116,17 @@ const Navbar = () => {
     basePath: string;
     viewAllPath: string;
   }) => (
-    <div>
-      <h3 className="font-semibold text-sm text-gray-800 tracking-wider uppercase mb-4">
+    <div className="bg-[#EDF1EA]/60 rounded-xl p-5">
+      <h3 className="font-display font-bold text-xs text-[#526058] tracking-wider uppercase mb-3">
         {title}
       </h3>
-      <ul className="space-y-3">
+      <ul className="space-y-2">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               to={`${basePath}/${item.slug}`}
               onClick={() => setIsExploreMenuOpen(false)}
-              className="text-gray-600 hover:text-amber-600 transition-colors text-sm"
+              className="text-[#0F172A] hover:text-[#15803D] transition-colors text-sm font-medium block py-1"
             >
               {item.name}
             </Link>
@@ -140,14 +136,15 @@ const Navbar = () => {
       <Link
         to={viewAllPath}
         onClick={() => setIsExploreMenuOpen(false)}
-        className="inline-flex items-center gap-1 text-sm font-semibold text-amber-600 hover:text-amber-700 mt-4"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D] hover:text-[#166534] mt-4 pt-2"
       >
-        View All <ArrowRight size={14} />
+        <span>View all</span>
+        <ArrowRight size={14} />
       </Link>
     </div>
   );
 
-  const UserAvatar = ({ size = "w-8 h-8" }: { size?: string }) => {
+  const UserAvatar = ({ size = "w-9 h-9" }: { size?: string }) => {
     if (!user) return null;
 
     const avatarUrl = user.user_metadata?.avatar_url;
@@ -160,7 +157,7 @@ const Navbar = () => {
       />
     ) : (
       <div
-        className={`${size} rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-sm`}
+        className={`${size} rounded-full bg-[#DCFCE7] flex items-center justify-center text-[#15803D] font-display font-bold text-sm`}
       >
         {user.email?.charAt(0).toUpperCase() || "A"}
       </div>
@@ -175,28 +172,40 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-40"
+            className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-xs z-40"
             onClick={closeMobileMenu}
           />
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white z-50 flex flex-col"
+            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            className="fixed top-4 right-4 bottom-4 w-[calc(100%-2rem)] max-w-sm bg-white z-50 flex flex-col rounded-2xl shadow-[var(--shadow-dock)] overflow-hidden"
           >
-            <div className="p-4 flex-grow overflow-y-auto">
-              <ul className="flex flex-col gap-y-1">
+            <div className="flex items-center justify-between px-6 py-5">
+              <span className="font-display text-xl font-bold text-[#0F172A]">
+                Menu
+              </span>
+              <button
+                onClick={closeMobileMenu}
+                className="w-12 h-12 rounded-full bg-[#EDF1EA] flex items-center justify-center text-[#0F172A] hover:bg-[#DCFCE7] hover:text-[#15803D] transition-colors cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="px-4 pb-4 flex-grow overflow-y-auto">
+              <ul className="flex flex-col gap-y-1.5">
                 {mainNavItems.map((item) => (
                   <li key={item.href}>
                     <NavLink
                       to={item.href}
                       onClick={closeMobileMenu}
                       className={({ isActive }) =>
-                        `block px-4 py-3 rounded-lg text-lg font-medium transition-colors ${
+                        `flex items-center min-h-[48px] px-5 py-3 rounded-full text-base font-semibold transition-colors ${
                           isActive
-                            ? "bg-amber-50 text-amber-600"
-                            : "text-gray-700 hover:bg-gray-100"
+                            ? "bg-[#15803D]/14 text-[#15803D]"
+                            : "text-[#0F172A] hover:bg-[#EDF1EA]"
                         }`
                       }
                     >
@@ -204,8 +213,8 @@ const Navbar = () => {
                     </NavLink>
                   </li>
                 ))}
-                <li className="pt-4">
-                  <h3 className="px-4 text-sm font-semibold text-gray-500 uppercase">
+                <li className="pt-4 pb-1">
+                  <h3 className="px-5 text-xs font-bold text-[#526058] tracking-widest uppercase">
                     Explore
                   </h3>
                 </li>
@@ -213,44 +222,45 @@ const Navbar = () => {
                   <Link
                     to="/states"
                     onClick={closeMobileMenu}
-                    className="block px-4 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-gray-100"
+                    className="flex items-center min-h-[48px] px-5 py-3 rounded-full text-base font-medium text-[#0F172A] hover:bg-[#EDF1EA]"
                   >
-                    States
+                    States of India
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/collections"
                     onClick={closeMobileMenu}
-                    className="block px-4 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-gray-100"
+                    className="flex items-center min-h-[48px] px-5 py-3 rounded-full text-base font-medium text-[#0F172A] hover:bg-[#EDF1EA]"
                   >
-                    Collections
+                    Curated Collections
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/festive-specials"
                     onClick={closeMobileMenu}
-                    className="block px-4 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-gray-100"
+                    className="flex items-center min-h-[48px] px-5 py-3 rounded-full text-base font-medium text-[#0F172A] hover:bg-[#EDF1EA]"
                   >
                     Festive Specials
                   </Link>
                 </li>
               </ul>
             </div>
-            <div className="p-4 border-t">
+            <div className="p-4 bg-[#EDF1EA]">
               {user ? (
                 <div className="flex items-center gap-x-3">
-                  <UserAvatar size="w-10 h-10" />
+                  <UserAvatar size="w-11 h-11" />
                   <div className="flex-grow truncate">
-                    <p className="font-semibold text-sm truncate">
+                    <p className="font-semibold text-sm text-[#0F172A] truncate">
                       {user.email}
                     </p>
                     <button
                       onClick={handleSignOut}
-                      className="text-xs text-red-500 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#DC2626] hover:underline mt-0.5 cursor-pointer"
                     >
-                      Sign Out
+                      <LogOut size={13} />
+                      Sign out
                     </button>
                   </div>
                 </div>
@@ -258,9 +268,9 @@ const Navbar = () => {
                 <Link
                   to="/auth"
                   onClick={closeMobileMenu}
-                  className="w-full flex items-center justify-center gap-x-2 py-3 rounded-lg font-semibold bg-slate-900 text-white hover:bg-slate-800"
+                  className="w-full min-h-[52px] flex items-center justify-center gap-x-2 py-3 rounded-[18px] font-display font-bold text-sm bg-[#15803D] text-white hover:bg-[#166534] transition-colors"
                 >
-                  <User size={20} />
+                  <User size={18} />
                   Sign In / Sign Up
                 </Link>
               )}
@@ -273,143 +283,147 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-200/80">
-        {/* Full width bar with no extra outer margins - logo/text flush left, actions flush right */}
-        <nav className="relative w-full flex items-center justify-between h-12 sm:h-12 lg:h-14 px-3 sm:px-4">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center space-x-2">
-              <img
-                src="./logo.png"
-                alt="AntiqKart Logo"
-                className="h-10 w-10 md:h-12 md:w-12 rounded-full object-cover shadow-sm"
-              />
-              <span className="text-xl md:text-2xl font-serif font-semibold text-slate-900 tracking-tight">
-                AntiqKart
-              </span>
-            </Link>
-          </div>
-
-          {/* center / desktop nav - centered */}
-          <div className="hidden md:flex items-center gap-x-1 lg:gap-x-2 absolute left-1/2 transform -translate-x-1/2">
-            {mainNavItems.map((item) => (
-              <NavLink
-                key={item.href}
-                to={item.href}
-                className={({ isActive }) =>
-                  `px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200 ${
-                    isActive
-                      ? "text-amber-600"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <div
-              ref={exploreMenuRef}
-              onMouseEnter={() => setIsExploreMenuOpen(true)}
-              onMouseLeave={() => setIsExploreMenuOpen(false)}
-            >
-              <button
-                className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200 ${
-                  isExploreMenuOpen
-                    ? "text-amber-600 bg-amber-50"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>Explore</span>
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform duration-200 ${
-                    isExploreMenuOpen ? "rotate-180" : ""
-                  }`}
+      <div className="sticky top-4 z-30 px-3 sm:px-5 lg:px-6 pointer-events-none">
+        <header className="pointer-events-auto w-full bg-transparent backdrop-blur-md rounded-[32px]">
+          <nav className="relative flex items-center justify-between h-16 px-4 sm:px-6">
+            <div className="flex items-center gap-3">
+              <Link to="/" className="flex items-center gap-2.5 group">
+                <img
+                  src="/logo.png"
+                  alt="AntiqKart Logo"
+                  className="h-10 w-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-              </button>
-              <AnimatePresence>
-                {isExploreMenuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-full mt-2 w-full max-w-4xl left-1/2 -translate-x-1/2 bg-white rounded-lg shadow-lg border"
-                  >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
-                      <DropdownColumn
-                        title="Explore by State"
-                        items={states}
-                        basePath="/states"
-                        viewAllPath="/states"
-                      />
-                      <DropdownColumn
-                        title="Curated Collections"
-                        items={collections}
-                        basePath="/collections"
-                        viewAllPath="/collections"
-                      />
-                      <DropdownColumn
-                        title="Festive Specials"
-                        items={festivals}
-                        basePath="/festive-specials"
-                        viewAllPath="/festive-specials"
-                      />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* actions - flush right */}
-          <div className="flex items-center gap-x-2 sm:gap-x-3 ml-auto">
-            <button
-              className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-slate-800 transition-colors"
-              onClick={() => setIsSearchOpen(true)}
-              aria-label="Search"
-            >
-              <Search size={22} />
-            </button>
-            <Link
-              to="/cart"
-              className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-slate-800 transition-colors relative"
-              aria-label="Cart"
-            >
-              <ShoppingCart size={22} />
-              {cartProductDetails.length > 0 && (
-                <span className="absolute -top-1 -right-1 text-xs bg-red-500 text-white font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                  {cartProductDetails.length}
+                <span className="text-xl md:text-2xl font-display font-extrabold text-[#0F172A] tracking-tight">
+                  AntiqKart
                 </span>
-              )}
-            </Link>
-            <div className="hidden md:block">
-              {user ? (
-                <button
-                  onClick={handleSignOut}
-                  className="p-1 rounded-full text-gray-500 hover:bg-gray-100 hover:text-slate-800 transition-colors"
-                  aria-label="Sign Out"
-                >
-                  <UserAvatar />
-                </button>
-              ) : (
-                <Link
-                  to="/auth"
-                  className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-slate-800 transition-colors"
-                  aria-label="Sign In"
-                >
-                  <User size={22} />
-                </Link>
-              )}
+              </Link>
             </div>
-            <button
-              className="md:hidden p-2 rounded-full text-gray-500 hover:bg-gray-100"
-              onClick={() => setIsMobileMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu size={24} />
-            </button>
-          </div>
-        </nav>
-      </header>
+
+            <div className="hidden md:flex items-center gap-x-1.5">
+              {mainNavItems.map((item) => (
+                <NavLink
+                  key={item.href}
+                  to={item.href}
+                  className={({ isActive }) =>
+                    `px-4 py-2.5 text-sm font-semibold rounded-full transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[#15803D]/14 text-[#15803D]"
+                        : "text-[#526058] hover:text-[#0F172A] hover:bg-[#EDF1EA]"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+              <div
+                ref={exploreMenuRef}
+                onMouseEnter={() => setIsExploreMenuOpen(true)}
+                onMouseLeave={() => setIsExploreMenuOpen(false)}
+                className="relative"
+              >
+                <button
+                  onClick={() => setIsExploreMenuOpen((prev) => !prev)}
+                  className={`flex items-center gap-1 px-4 py-2.5 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
+                    isExploreMenuOpen
+                      ? "bg-[#15803D]/14 text-[#15803D]"
+                      : "text-[#526058] hover:text-[#0F172A] hover:bg-[#EDF1EA]"
+                  }`}
+                >
+                  <span>Explore</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      isExploreMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence>
+                  {isExploreMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.18 }}
+                      className="fixed left-1/2 -translate-x-1/2 top-24 w-[min(92vw,54rem)] bg-white rounded-2xl shadow-[var(--shadow-dock)] z-40 p-5"
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <DropdownColumn
+                          title="Explore by State"
+                          items={states}
+                          basePath="/states"
+                          viewAllPath="/states"
+                        />
+                        <DropdownColumn
+                          title="Curated Collections"
+                          items={collections}
+                          basePath="/collections"
+                          viewAllPath="/collections"
+                        />
+                        <DropdownColumn
+                          title="Festive Specials"
+                          items={festivals}
+                          basePath="/festive-specials"
+                          viewAllPath="/festive-specials"
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-x-2">
+              <button
+                className="w-11 h-11 rounded-full bg-[#EDF1EA] text-[#526058] hover:bg-[#DCFCE7] hover:text-[#15803D] transition-colors flex items-center justify-center cursor-pointer"
+                onClick={() => setIsSearchOpen(true)}
+                aria-label="Search"
+              >
+                <Search size={19} />
+              </button>
+              <Link
+                to="/cart"
+                className="w-11 h-11 rounded-full bg-[#EDF1EA] text-[#526058] hover:bg-[#DCFCE7] hover:text-[#15803D] transition-colors relative flex items-center justify-center"
+                aria-label="Wishlist"
+              >
+                <ShoppingBag size={19} />
+                {cartProductDetails.length > 0 && (
+                  <span className="font-metric absolute -top-1 -right-1 text-[11px] bg-[#15803D] text-white font-bold rounded-full h-5 min-w-5 px-1 flex items-center justify-center">
+                    {cartProductDetails.length}
+                  </span>
+                )}
+              </Link>
+              <div className="hidden md:block">
+                {user ? (
+                  <button
+                    onClick={handleSignOut}
+                    className="p-1 rounded-full hover:bg-[#EDF1EA] transition-colors cursor-pointer"
+                    title="Sign out"
+                    aria-label="Sign Out"
+                  >
+                    <UserAvatar />
+                  </button>
+                ) : (
+                  <Link
+                    to="/auth"
+                    className="inline-flex items-center gap-2 px-5 h-11 rounded-full text-sm font-display font-bold bg-[#15803D] text-white hover:bg-[#166534] transition-colors"
+                    aria-label="Sign In"
+                  >
+                    <User size={16} />
+                    <span>Sign In</span>
+                  </Link>
+                )}
+              </div>
+              <button
+                className="md:hidden w-11 h-11 rounded-full bg-[#EDF1EA] text-[#0F172A] flex items-center justify-center cursor-pointer"
+                onClick={() => setIsMobileMenuOpen(true)}
+                aria-label="Open menu"
+              >
+                <Menu size={22} />
+              </button>
+            </div>
+          </nav>
+        </header>
+      </div>
       <MobileMenu />
       <SearchOverlay
         isOpen={isSearchOpen}

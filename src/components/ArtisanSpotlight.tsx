@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import { Product } from "../context/cart-context";
-
 import { motion } from "framer-motion";
 
-// Updated interface to include the new image column
 interface Story {
   id: number;
   title: string;
   content: string | null;
-  image_url: string | null; // Original image column
-  spotlight_image_url: string | null; // New dedicated column for the spotlight
+  image_url: string | null;
+  spotlight_image_url: string | null;
   created_at: string;
   is_published: boolean;
 }
 
-// Simple card for the small product previews
 const SpotlightProductPreview: React.FC<{ product: Product }> = ({
   product,
 }) => (
@@ -24,7 +22,7 @@ const SpotlightProductPreview: React.FC<{ product: Product }> = ({
     href={product.affiliate_link}
     target="_blank"
     rel="noopener noreferrer"
-    className="group block rounded-lg overflow-hidden border border-gray-200/80 hover:border-gray-300 transition-all duration-300"
+    className="group block rounded-xl overflow-hidden bg-white/15 hover:bg-white/25 transition-all duration-200 active:scale-[0.98]"
   >
     <img
       src={product.image}
@@ -34,7 +32,6 @@ const SpotlightProductPreview: React.FC<{ product: Product }> = ({
   </a>
 );
 
-// Main Revamped Spotlight Section
 const ArtisanSpotlight: React.FC = () => {
   const [story, setStory] = useState<Story | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -46,7 +43,7 @@ const ArtisanSpotlight: React.FC = () => {
 
       const { data: storyData, error: storyError } = await supabase
         .from("stories")
-        .select("*") // This will automatically include your new column
+        .select("*")
         .eq("is_published", true)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -98,7 +95,7 @@ const ArtisanSpotlight: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-[70vh] bg-gray-100 animate-pulse rounded-2xl my-20"></div>
+      <div className="w-full h-[520px] bg-[#EDF1EA] animate-pulse rounded-2xl my-12 md:my-16" />
     );
   }
 
@@ -106,20 +103,18 @@ const ArtisanSpotlight: React.FC = () => {
     return null;
   }
 
-  // Use the new spotlight image, but fall back to the original image_url if it's not present
   const displayImageUrl = story.spotlight_image_url || story.image_url;
 
   return (
-    <section className="my-20 md:my-28">
+    <section className="my-12 md:my-16">
       <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        viewport={{ once: true, amount: 0.3 }}
-        className="grid lg:grid-cols-2 gap-4 items-center bg-gray-50/80 border border-gray-200/80 rounded-2xl overflow-hidden"
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="stacked-hero-card grid lg:grid-cols-2 items-stretch text-white overflow-hidden"
       >
-        {/* Left Side: Using the new image URL */}
-        <div className="w-full h-64 lg:h-[600px]">
+        <div className="w-full h-72 sm:h-96 lg:h-auto lg:min-h-[520px] relative overflow-hidden">
           {displayImageUrl && (
             <img
               src={displayImageUrl}
@@ -129,24 +124,23 @@ const ArtisanSpotlight: React.FC = () => {
           )}
         </div>
 
-        {/* Right Side: Content */}
-        <div className="p-8 md:p-12 lg:p-16">
-          <p className="text-sm uppercase tracking-widest text-amber-600 font-semibold mb-3">
-            Artisan Spotlight
-          </p>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 leading-tight mb-4">
+        <div className="p-7 sm:p-10 md:p-14 flex flex-col justify-center">
+          <span className="font-hand text-2xl font-bold text-[#FEF3C7] mb-1">
+            artisan spotlight
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-white leading-[1.15] mb-4">
             {story.title}
           </h2>
-          <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-xl mb-8">
+          <p className="text-[#DCFCE7] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-8">
             {story.content}
           </p>
 
           {products.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-sm font-semibold text-slate-800 mb-3">
+              <h3 className="text-xs uppercase tracking-wider font-bold text-[#DCFCE7]/80 mb-3">
                 Featured in this Story
               </h3>
-              <div className="grid grid-cols-3 gap-3 max-w-sm">
+              <div className="grid grid-cols-3 gap-3 max-w-xs">
                 {products.map((product) => (
                   <SpotlightProductPreview key={product.id} product={product} />
                 ))}
@@ -154,12 +148,15 @@ const ArtisanSpotlight: React.FC = () => {
             </div>
           )}
 
-          <Link
-            to="/collections"
-            className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 py-3 px-6 rounded-full transition-colors"
-          >
-            Explore All Collections
-          </Link>
+          <div>
+            <Link
+              to="/collections"
+              className="min-h-[52px] inline-flex items-center justify-center gap-2 text-sm font-display font-bold text-[#15803D] bg-white hover:bg-[#EDF1EA] px-7 rounded-[18px] shadow-[var(--shadow-card)] transition-colors"
+            >
+              <span>Explore All Collections</span>
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </motion.div>
     </section>

@@ -1,184 +1,169 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import Layout from "../components/Layout";
 import { Hand, Heart, Gem, ArrowRight } from "lucide-react";
 
 const AboutUsPage = () => {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <main className="bg-gray-50">
+      <main className="flex-grow">
         <Layout>
-          <div className="py-16 md:py-24 text-text">
-            {/* --- Page Header --- */}
-            <div className="text-center max-w-4xl mx-auto mb-16">
-              <h1 className="text-4xl md:text-6xl font-serif font-bold text-gray-900">
+          <div className="py-14 md:py-20">
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <span className="font-hand text-2xl font-bold text-[#15803D] block mb-1">
+                our story &amp; mission
+              </span>
+              <h1 className="text-4xl md:text-5xl font-display font-extrabold text-[#0F172A]">
                 The Heart of Indian Craftsmanship
               </h1>
-              <p className="mt-4 text-lg text-gray-600">
-                A curated journey into the soul of India's artistic heritage,
+              <p className="mt-4 text-base sm:text-lg text-[#526058]">
+                A curated journey into India&rsquo;s artistic heritage,
                 bringing timeless treasures to your doorstep.
               </p>
             </div>
 
-            {/* --- Affiliate Disclosure --- */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
-                <h2 className="font-serif text-2xl text-text mb-2">
+            <section className="mb-12 max-w-4xl mx-auto">
+              <div className="bg-[#FEF3C7] p-6 sm:p-8 rounded-2xl">
+                <h2 className="font-display font-bold text-xl text-[#0F172A] mb-2">
                   Affiliate Disclosure
                 </h2>
-                <div className="prose prose-lg text-gray-600 max-w-none">
-                  <p>
-                    <strong>
-                      As an Amazon Associate, we earn from qualifying purchases.
-                    </strong>
+                <div className="text-sm sm:text-base text-[#526058] space-y-2 leading-relaxed">
+                  <p className="font-semibold text-[#0F172A]">
+                    As an Amazon Associate, we earn from qualifying purchases.
                   </p>
                   <p>
                     Here at AntiqKart, our goal is to connect you with the best
-                    of Indian artistry. To help support our platform and the
-                    extensive research our team conducts, we participate in
-                    affiliate marketing programs. This means that when you
+                    of Indian artistry. To support our platform and research, we
+                    participate in affiliate marketing programs. When you
                     purchase a product through a link on our site, we may
                     receive a small commission at no extra cost to you. This
-                    relationship helps us continue our mission, but it does not
-                    influence our curation process. We only recommend products
-                    we genuinely believe in.
+                    helps us continue our mission without influencing our
+                    curation process.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* --- Our Story Section --- */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <h2 className="font-serif text-3xl text-text mb-4">Our Story</h2>
-              <div className="prose prose-lg text-gray-600 max-w-none space-y-4">
+            <section className="mb-12 max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-[var(--shadow-card)]">
+              <h2 className="font-display font-bold text-2xl text-[#0F172A] mb-4">
+                Our Story
+              </h2>
+              <div className="text-[#526058] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
-                  AntiqKart was born from a deep-rooted passion for India's
-                  incredible artistic traditions. We journey through vibrant
+                  AntiqKart was born from a deep-rooted passion for
+                  India&rsquo;s artistic traditions. We explore vibrant
                   villages, bustling city markets, and remote artisan
-                  communities to discover timeless treasures. Each piece we
-                  feature is handcrafted by skilled artisans who have inherited
-                  their craft through generations.
+                  communities to discover timeless treasures handcrafted by
+                  skilled artisans who have inherited their craft through
+                  generations.
                 </p>
                 <p>
                   Our mission is twofold: to bring you authentic, high-quality
                   artifacts that tell a story, and to empower the talented
-                  artisans who create them. By choosing AntiqKart as your guide,
-                  you are not just discovering a product; you are helping to
-                  preserve a legacy and support small-scale creators across
-                  India.
+                  artisans who create them.
                 </p>
               </div>
             </section>
 
-            {/* --- How We Choose Our Products --- */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <h2 className="font-serif text-3xl text-text mb-4">
+            <section className="mb-14 max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-[var(--shadow-card)]">
+              <h2 className="font-display font-bold text-2xl text-[#0F172A] mb-4">
                 Our Curation Process
               </h2>
-              <div className="prose prose-lg text-gray-600 max-w-none space-y-4">
+              <div className="text-[#526058] text-sm sm:text-base space-y-4 leading-relaxed">
                 <p>
                   Transparency is at the core of what we do. We are curators and
-                  storytellers, not the direct sellers. Our process involves:
+                  storytellers, not direct sellers:
                 </p>
-                <ul>
+                <ul className="space-y-2.5 list-disc pl-5">
                   <li>
-                    <strong>Extensive Research:</strong> We identify products
-                    that exemplify authentic craftsmanship, cultural
-                    significance, and high quality.
+                    <strong className="text-[#0F172A]">
+                      Extensive Research:
+                    </strong>{" "}
+                    We identify products that exemplify authentic craftsmanship,
+                    cultural significance, and lasting quality.
                   </li>
                   <li>
-                    <strong>Verification:</strong> We vet products and sellers
-                    to ensure they align with our values of authenticity and
-                    fair practice.
+                    <strong className="text-[#0F172A]">Verification:</strong> We
+                    vet products and sellers to ensure they align with
+                    authenticity and fair practice.
                   </li>
                   <li>
-                    <strong>Affiliate Linking:</strong> We connect you to these
-                    products on established marketplaces like Amazon. This model
-                    allows us to focus on discovery and curation while you shop
-                    from a secure and familiar platform.
+                    <strong className="text-[#0F172A]">
+                      Affiliate Linking:
+                    </strong>{" "}
+                    We connect you to these products on established marketplaces
+                    like Amazon so you shop on a secure, familiar platform.
                   </li>
                 </ul>
-                <p>
-                  Every product link on our site is an affiliate link. This
-                  means we are providing a recommendation, and if you choose to
-                  purchase, the final transaction is handled by the third-party
-                  seller (e.g., Amazon).
-                </p>
               </div>
             </section>
 
-            {/* --- Our Values Section --- */}
-            <section className="mb-16 max-w-4xl mx-auto">
-              <h2 className="font-serif text-3xl text-center text-text mb-8">
+            <section className="mb-14 max-w-4xl mx-auto">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-center text-[#0F172A] mb-8">
                 Our Guiding Principles
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-                <div className="p-6">
-                  <div className="flex justify-center mb-4">
-                    <div className="p-4 bg-accent/10 rounded-full text-accent">
-                      <Hand size={32} />
-                    </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
+                <div className="bg-white p-6 rounded-xl shadow-[var(--shadow-card)]">
+                  <div className="w-14 h-14 mx-auto mb-4 bg-[#DCFCE7] rounded-full text-[#15803D] flex items-center justify-center">
+                    <Hand size={26} />
                   </div>
-                  <h3 className="text-xl font-semibold text-text">
+                  <h3 className="text-lg font-display font-bold text-[#0F172A]">
                     Authentic Craftsmanship
                   </h3>
-                  <p className="mt-2 text-gray-600">
+                  <p className="mt-2 text-sm text-[#526058]">
                     We celebrate items genuinely handcrafted by master artisans
                     using traditional techniques.
                   </p>
                 </div>
-                <div className="p-6">
-                  <div className="flex justify-center mb-4">
-                    <div className="p-4 bg-accent/10 rounded-full text-accent">
-                      <Heart size={32} />
-                    </div>
+                <div className="bg-white p-6 rounded-xl shadow-[var(--shadow-card)]">
+                  <div className="w-14 h-14 mx-auto mb-4 bg-[#DCFCE7] rounded-full text-[#15803D] flex items-center justify-center">
+                    <Heart size={26} />
                   </div>
-                  <h3 className="text-xl font-semibold text-text">
+                  <h3 className="text-lg font-display font-bold text-[#0F172A]">
                     Ethical Curation
                   </h3>
-                  <p className="mt-2 text-gray-600">
+                  <p className="mt-2 text-sm text-[#526058]">
                     We showcase products from creators and sellers who value
-                    fair trade and the preservation of their art.
+                    fair trade and art preservation.
                   </p>
                 </div>
-                <div className="p-6">
-                  <div className="flex justify-center mb-4">
-                    <div className="p-4 bg-accent/10 rounded-full text-accent">
-                      <Gem size={32} />
-                    </div>
+                <div className="bg-white p-6 rounded-xl shadow-[var(--shadow-card)]">
+                  <div className="w-14 h-14 mx-auto mb-4 bg-[#DCFCE7] rounded-full text-[#15803D] flex items-center justify-center">
+                    <Gem size={26} />
                   </div>
-                  <h3 className="text-xl font-semibold text-text">
+                  <h3 className="text-lg font-display font-bold text-[#0F172A]">
                     Timeless Quality
                   </h3>
-                  <p className="mt-2 text-gray-600">
-                    We select the finest pieces that are built to last and be
-                    cherished for generations.
+                  <p className="mt-2 text-sm text-[#526058]">
+                    We select the finest pieces built to last and be cherished
+                    for generations.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* --- Call to Action Section --- */}
-            <section className="text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-text">
+            <section className="text-center max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-display font-extrabold text-[#0F172A]">
                 Explore Our Collection
               </h2>
-              <p className="mt-4 text-lg text-gray-600 mb-8">
-                Begin your own journey into the rich tapestry of Indian art and
-                history.
+              <p className="mt-3 text-base text-[#526058] mb-7">
+                Begin your journey into the rich tapestry of Indian art.
               </p>
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-x-2 bg-slate-950 text-white font-semibold py-3 px-8 rounded-full hover:bg-slate-800 transition-colors"
+                className="min-h-[52px] inline-flex items-center gap-2 bg-[#15803D] text-white font-display font-bold px-8 rounded-[18px] hover:bg-[#166534] transition-colors text-sm"
               >
-                Shop Now <ArrowRight size={20} />
+                <span>Shop Now</span>
+                <ArrowRight size={18} />
               </Link>
             </section>
           </div>
         </Layout>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 };
 

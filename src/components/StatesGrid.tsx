@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../../src/lib/supabaseClient";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { supabase } from "../lib/supabaseClient";
 
 interface State {
   id: string;
@@ -8,7 +10,7 @@ interface State {
 }
 
 const StateSkeleton = () => (
-  <div className="animate-pulse bg-gray-200 rounded-xl aspect-[3/4]"></div>
+  <div className="animate-pulse bg-[#EDF1EA] rounded-xl aspect-[4/5]" />
 );
 
 const StatesGrid = () => {
@@ -35,71 +37,56 @@ const StatesGrid = () => {
   }, []);
 
   const stateCard = (state: State) => (
-    <a
+    <Link
       key={state.id}
-      href={`/states/${state.name.toLowerCase().replace(/\s+/g, "-")}`}
-      className="group block relative overflow-hidden bg-white shadow-xl transition-all duration-700 hover:shadow-2xl hover:-translate-y-3 border border-gray-100 hover:border-emerald-300/50"
-      style={{
-        clipPath:
-          "polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px))",
-      }}
+      to={`/states/${state.name.toLowerCase().replace(/\s+/g, "-")}`}
+      className="group relative block overflow-hidden rounded-xl bg-[#EDF1EA] aspect-[4/5] shadow-[var(--shadow-card)] transition-all duration-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.12)] active:scale-[0.99]"
     >
-      <div className="absolute top-0 right-0 w-0 h-0 border-l-[40px] border-l-transparent border-b-[40px] border-b-emerald-500/20 group-hover:border-b-emerald-500/40 transition-colors duration-500"></div>
-      <div className="aspect-[4/3] w-full overflow-hidden relative">
-        <img
-          src={state.image}
-          alt={state.name}
-          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-emerald-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-        <div className="absolute inset-0 border-2 border-transparent group-hover:border-emerald-400/30 transition-colors duration-500"></div>
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-          <div className="absolute top-4 right-4 w-2 h-2 bg-emerald-400 rotate-45 animate-pulse delay-100"></div>
-          <div className="absolute bottom-6 left-4 w-1.5 h-1.5 bg-green-400 rounded-full animate-bounce delay-300"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-emerald-300 rounded-full animate-ping delay-500"></div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <h3 className="text-white font-bold text-sm truncate">
-            {state.name}
-          </h3>
-        </div>
+      <img
+        src={state.image}
+        alt={state.name}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A110E]/85 via-[#0A110E]/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 p-4">
+        <h3 className="font-display font-bold text-white text-base sm:text-lg leading-snug truncate">
+          {state.name}
+        </h3>
+        <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#DCFCE7] opacity-90 group-hover:opacity-100 transition-opacity">
+          <span>Explore heritage</span>
+          <ArrowRight
+            size={13}
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
+        </span>
       </div>
-      <div className="p-4 relative bg-gradient-to-br from-white to-gray-50">
-        <div className="flex items-center justify-between">
-          <h3 className="font-bold text-slate-800 text-sm group-hover:text-emerald-700 transition-colors duration-300 truncate">
-            {state.name}
-          </h3>
-          <div className="w-6 h-6 bg-gradient-to-br from-emerald-400 to-green-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200">
-            <div className="w-2 h-2 bg-white rounded-full"></div>
-          </div>
-        </div>
-        <div className="mt-2 flex items-center text-emerald-600 text-xs opacity-0 group-hover:opacity-100 transition-all duration-500 delay-300">
-          <div className="w-1 h-1 bg-emerald-500 rounded-full mr-2"></div>
-          <span className="font-medium">Explore Heritage</span>
-        </div>
-      </div>
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-green-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-    </a>
+    </Link>
   );
 
   return (
     <div className="relative z-10">
-      <div className="relative text-center mb-16 md:mb-20">
-        <div className="relative inline-block">
-          <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/10 to-green-500/10 rounded-3xl blur-xl"></div>
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900">
-              From Every Corner of India
-            </h2>
-            <p className="mt-6 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed px-4">
-              Explore the unique artistic heritage, one state at a time.
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-hand text-2xl font-bold text-[#15803D] block mb-0.5">
+            regional craft map
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold text-[#0F172A]">
+            From Every Corner of India
+          </h2>
+          <p className="mt-1.5 text-sm sm:text-base text-[#526058]">
+            Explore unique regional craftsmanship, one state at a time.
+          </p>
         </div>
+        <Link
+          to="/states"
+          className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-[#EDF1EA] text-sm font-display font-bold text-[#15803D] hover:bg-[#DCFCE7] transition-colors flex-shrink-0 self-start sm:self-auto"
+        >
+          <span>View all states</span>
+          <ArrowRight size={16} />
+        </Link>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
         {loading
           ? Array.from({ length: 12 }).map((_, index) => (
               <StateSkeleton key={index} />

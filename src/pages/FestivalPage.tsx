@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
-
+import Footer from "../components/Footer";
 import Layout from "../components/Layout";
 import { supabase } from "../lib/supabaseClient";
 import ProductCard from "../components/ProductCard";
@@ -60,37 +60,42 @@ const FestivalPage = () => {
   }, [slug]);
 
   return (
-    <div className="bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      {loading && !festival ? (
-        <div className="h-[50vh] bg-gray-200 animate-pulse"></div>
-      ) : festival ? (
-        <section className="relative h-[50vh] bg-gray-100">
-          <img
-            src={festival.banner_image}
-            alt={festival.name}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/50"></div>
-          <div className="relative z-10 h-full flex flex-col justify-center items-center text-center text-white p-4">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-white">
-              {festival.name}
-            </h1>
-          </div>
-        </section>
-      ) : null}
-
-      <main>
+      <main className="flex-grow">
         <Layout>
-          <div className="py-16">
+          <div className="pt-6 pb-10">
+            {loading && !festival ? (
+              <div className="h-[42vh] bg-[#EDF1EA] rounded-2xl animate-pulse" />
+            ) : festival ? (
+              <section className="relative h-[42vh] rounded-2xl overflow-hidden shadow-[var(--shadow-card)] bg-[#EDF1EA]">
+                <img
+                  src={festival.banner_image}
+                  alt={festival.name}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#0A110E]/45" />
+                <div className="relative z-10 h-full flex flex-col justify-center items-center text-center text-white p-6">
+                  <span className="font-hand text-3xl font-bold text-[#FEF3C7] mb-1">
+                    festive edition
+                  </span>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold text-white">
+                    {festival.name}
+                  </h1>
+                </div>
+              </section>
+            ) : null}
+          </div>
+
+          <div className="pb-14">
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {Array.from({ length: 8 }).map((_, i) => (
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }).map((_, i) => (
                   <SkeletonCard key={i} />
                 ))}
               </div>
             ) : products.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 md:gap-6 lg:gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -99,12 +104,14 @@ const FestivalPage = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20">
-                <Gift size={48} className="mx-auto text-gray-400 mb-4" />
-                <h2 className="text-2xl font-semibold text-gray-800">
+              <div className="text-center py-16 px-6 bg-white rounded-2xl shadow-[var(--shadow-card)] max-w-lg mx-auto">
+                <div className="w-12 h-12 mx-auto rounded-full bg-[#FEF3C7] flex items-center justify-center text-[#D97706] mb-4">
+                  <Gift size={24} />
+                </div>
+                <h2 className="text-2xl font-display font-bold text-[#0F172A]">
                   No Products Found
                 </h2>
-                <p className="mt-2 text-gray-500 max-w-md mx-auto">
+                <p className="mt-2 text-sm text-[#526058] max-w-md mx-auto">
                   We are still curating products for this collection. Please
                   check back soon!
                 </p>
@@ -113,6 +120,7 @@ const FestivalPage = () => {
           </div>
         </Layout>
       </main>
+      <Footer />
     </div>
   );
 };

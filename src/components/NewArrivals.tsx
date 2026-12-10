@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import ProductCard from "./ProductCard";
 import SkeletonCard from "./SkeletonCard";
+import HorizontalFadeScroll from "./HorizontalFadeScroll";
 import { Product } from "../context/cart-context";
 
 const NewArrivals: React.FC = () => {
@@ -9,14 +12,13 @@ const NewArrivals: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // ... (fetching logic remains the same)
     const fetchNewArrivals = async () => {
       setLoading(true);
       const { data, error } = await supabase
         .from("products")
         .select("*, collections(name)")
         .order("created_at", { ascending: false })
-        .limit(10);
+        .limit(12);
 
       if (error) {
         console.error("Error fetching new arrivals:", error.message);
@@ -31,42 +33,43 @@ const NewArrivals: React.FC = () => {
 
   return (
     <div className="relative z-10">
-      {/* --- UPDATED HEADING --- */}
-      <div className="relative text-center mb-16 md:mb-20">
-        <div className="relative inline-block">
-          <div className="absolute -inset-4 bg-gradient-to-r from-sky-500/10 to-cyan-500/10 rounded-3xl blur-xl"></div>
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900">
-              New Arrivals
-            </h2>
-            <p className="mt-2 text-slate-600">
-              Our latest handcrafted additions, fresh from artisan workshops.
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-hand text-2xl font-bold text-[#15803D] block mb-0.5">
+            fresh from the workshop
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold text-[#0F172A]">
+            New Arrivals
+          </h2>
+          <p className="mt-1.5 text-sm sm:text-base text-[#526058]">
+            Our latest handcrafted additions, curated across India.
+          </p>
         </div>
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-[#EDF1EA] text-sm font-display font-bold text-[#15803D] hover:bg-[#DCFCE7] transition-colors flex-shrink-0 self-start sm:self-auto"
+        >
+          <span>Shop all arrivals</span>
+          <ArrowRight size={16} />
+        </Link>
       </div>
 
-      {/* --- FIX IS HERE: Improved structure for the slider --- */}
-      {/* Outer div uses negative margins to break out of the container's padding */}
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-        {/* Inner div handles scrolling and adds back padding for the content */}
-        <div className="flex overflow-x-auto space-x-3 pb-4 px-4 sm:px-2 lg:px-8 scrollbar-hide">
-          {loading
-            ? Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="flex-shrink-0 w-48 md:w-56">
-                  <SkeletonCard />
-                </div>
-              ))
-            : products.map((product) => (
-                <div
-                  key={product.id}
-                  className="flex-shrink-0 w-48 md:w-56 h-full flex "
-                >
-                  <ProductCard product={product} />
-                </div>
-              ))}
-        </div>
-      </div>
+      <HorizontalFadeScroll>
+        {loading
+          ? Array.from({ length: 12 }).map((_, index) => (
+              <div key={index} className="flex-shrink-0 w-52 sm:w-56 lg:w-auto">
+                <SkeletonCard />
+              </div>
+            ))
+          : products.slice(0, 12).map((product) => (
+              <div
+                key={product.id}
+                className="flex-shrink-0 w-52 sm:w-56 lg:w-auto flex"
+              >
+                <ProductCard product={product} />
+              </div>
+            ))}
+      </HorizontalFadeScroll>
     </div>
   );
 };

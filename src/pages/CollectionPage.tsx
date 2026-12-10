@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import { Product } from "../context/cart-context";
@@ -25,12 +26,10 @@ const CollectionPage: React.FC = () => {
       if (!collectionName) return;
       setLoading(true);
 
-      // Convert slug back to title case for fetching
       const formattedName = collectionName
         .replace(/-/g, " ")
         .replace(/\b\w/g, (l) => l.toUpperCase());
 
-      // 1. Fetch collection info by name
       const { data: collectionsData, error: collectionError } = await supabase
         .from("collections")
         .select("*")
@@ -46,7 +45,6 @@ const CollectionPage: React.FC = () => {
       const foundCollection = collectionsData[0];
       setCollection(foundCollection);
 
-      // 2. Fetch products for this collection using its ID
       if (foundCollection) {
         const { data: productsData, error: productsError } = await supabase
           .from("products")
@@ -70,57 +68,60 @@ const CollectionPage: React.FC = () => {
   }, [collectionName]);
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <main className="bg-gray-50 min-h-screen">
+      <main className="flex-grow py-12 md:py-16">
         <Layout>
-          <div className="py-12 md:py-16">
-            {loading && !collection ? (
-              <div className="animate-pulse text-center">
-                <div className="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4"></div>
-                <div className="h-10 bg-gray-200 rounded-md w-1/2 mx-auto"></div>
+          {loading && !collection ? (
+            <div className="animate-pulse text-center mb-12">
+              <div className="w-28 h-28 bg-[#EDF1EA] rounded-full mx-auto mb-4" />
+              <div className="h-9 bg-[#EDF1EA] rounded-full w-64 mx-auto" />
+            </div>
+          ) : collection ? (
+            <div className="text-center mb-12">
+              <span className="font-hand text-2xl font-bold text-[#15803D] block mb-1">
+                curated collection
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-[#0F172A]">
+                {collection.name}
+              </h1>
+              <p className="mt-2 text-[#526058]">
+                Explore curated products from the {collection.name} collection.
+              </p>
+            </div>
+          ) : null}
+
+          <div>
+            {loading ? (
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <SkeletonCard key={i} />
+                ))}
               </div>
-            ) : collection ? (
-              <div className="text-center mb-12">
-                <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900">
-                  {collection.name}
-                </h1>
-                <p className="mt-2 text-slate-600">
-                  Explore curated products from the {collection.name}{" "}
-                  collection.
+            ) : products.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-16 px-6 bg-white rounded-2xl shadow-[var(--shadow-card)] max-w-lg mx-auto">
+                <div className="w-12 h-12 mx-auto rounded-full bg-[#DCFCE7] flex items-center justify-center text-[#15803D] mb-4">
+                  <Layers size={24} />
+                </div>
+                <h2 className="text-xl font-display font-bold text-[#0F172A]">
+                  No Products Found
+                </h2>
+                <p className="text-[#526058] text-sm mt-2">
+                  This collection is currently empty. Please check back later!
                 </p>
               </div>
-            ) : null}
-
-            <div>
-              {loading ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <SkeletonCard key={i} />
-                  ))}
-                </div>
-              ) : products.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 md:gap-4">
-                  {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-20 px-4 border-2 border-dashed rounded-xl">
-                  <Layers size={48} className="mx-auto text-gray-400 mb-4" />
-                  <h2 className="text-xl font-semibold text-slate-800">
-                    No Products Found
-                  </h2>
-                  <p className="text-slate-500 mt-2">
-                    This collection is currently empty. Please check back later!
-                  </p>
-                </div>
-              )}
-            </div>
+            )}
           </div>
         </Layout>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 };
 

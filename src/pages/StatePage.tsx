@@ -5,6 +5,7 @@ import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { Product } from "../context/cart-context";
 
 interface State {
@@ -22,7 +23,6 @@ const StatePage: React.FC = () => {
   React.useEffect(() => {
     const fetchStateAndProducts = async () => {
       setLoading(true);
-      // Fetch state info
       const { data: states } = await supabase
         .from("states")
         .select("*")
@@ -30,7 +30,6 @@ const StatePage: React.FC = () => {
       const foundState = states?.[0] || null;
       setState(foundState);
 
-      // Fetch products for this state
       if (foundState) {
         const { data: productsData } = await supabase
           .from("products")
@@ -46,48 +45,53 @@ const StatePage: React.FC = () => {
   }, [stateName]);
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <div className="bg-gray-50 min-h-screen">
+      <main className="flex-grow py-10 md:py-14">
         <Layout>
-          <div className="py-8">
-            {state && (
-              <div className="text-center mb-10">
-                <img
-                  src={state.image}
-                  alt={state.name}
-                  className="mx-auto w-32 h-32 object-cover rounded-full shadow-md mb-4"
-                />
-                <h1 className="text-3xl font-bold text-slate-900">
-                  {state.name}
-                </h1>
+          {state && (
+            <div className="text-center mb-10">
+              <img
+                src={state.image}
+                alt={state.name}
+                className="mx-auto w-28 h-28 object-cover rounded-full shadow-[var(--shadow-card)] mb-4"
+              />
+              <span className="font-hand text-2xl font-bold text-[#15803D] block">
+                regional crafts
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0F172A]">
+                {state.name}
+              </h1>
+            </div>
+          )}
+          <div>
+            {loading ? (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <SkeletonCard key={i} />
+                ))}
+              </div>
+            ) : products.length > 0 ? (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-20 px-4 bg-white rounded-2xl shadow-[var(--shadow-card)] max-w-lg mx-auto">
+                <p className="font-hand text-2xl font-bold text-[#15803D] mb-1">
+                  coming soon
+                </p>
+                <p className="text-lg font-display font-bold text-[#0F172A]">
+                  No products found for this state.
+                </p>
               </div>
             )}
-            <div>
-              {loading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <SkeletonCard key={i} />
-                  ))}
-                </div>
-              ) : products.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-                  {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-20 px-4">
-                  <p className="text-lg font-semibold text-slate-700">
-                    No products found for this state.
-                  </p>
-                </div>
-              )}
-            </div>
           </div>
         </Layout>
-      </div>
-    </>
+      </main>
+      <Footer />
+    </div>
   );
 };
 

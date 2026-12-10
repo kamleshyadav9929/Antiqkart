@@ -14,32 +14,30 @@ import HomePageNav from "../components/HomePageNav";
 const Homepage = () => {
   const Section = ({
     children,
-    className = "bg-white",
+    className = "bg-[#F6F7F2]",
     id,
   }: {
     children: React.ReactNode;
     className?: string;
     id?: string;
   }) => (
-    <section id={id} className={`py-16 md:py-24 ${className} relative`}>
+    <section id={id} className={`py-14 md:py-20 ${className} relative`}>
       <Layout>{children}</Layout>
     </section>
   );
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <main>
+      <main className="flex-grow">
         <Hero />
-
         <HomePageNav />
 
-        <Section id="new-arrivals" className="bg-white">
+        <Section id="new-arrivals" className="bg-[#F6F7F2]">
           <NewArrivals />
         </Section>
 
-        {/* "Festive Specials" is now here */}
-        <Section id="festive-specials" className="bg-gray-50">
+        <Section id="festive-specials" className="bg-[#EDF1EA]">
           <FestiveCollections />
         </Section>
 
@@ -47,20 +45,20 @@ const Homepage = () => {
           <ArtisanSpotlight />
         </Layout>
 
-        {/* "Handpicked Collections" is now below the spotlight */}
-        <Section id="collections" className="bg-white">
+        <Section id="collections" className="bg-[#F6F7F2]">
           <Collections />
         </Section>
 
-        <Section id="trending-products" className="bg-gray-50">
+        <Section id="trending-products" className="bg-[#EDF1EA]">
           <TrendingProducts />
         </Section>
-        <Section className="bg-white">
+
+        <Section className="bg-[#F6F7F2]">
           <StatesGrid />
         </Section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 };
 

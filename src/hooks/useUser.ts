@@ -18,7 +18,7 @@ export const useUser = () => {
 
   useEffect(() => {
     let isMounted = true;
-    let subscription: any = null;
+    let subscription: { unsubscribe: () => void } | null = null;
 
     // If credentials are missing, immediately set loading to false
     if (!hasCredentials()) {

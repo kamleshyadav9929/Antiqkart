@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import ProductCard from "./ProductCard";
 import SkeletonCard from "./SkeletonCard";
+import HorizontalFadeScroll from "./HorizontalFadeScroll";
 import { Product } from "../context/cart-context";
 
 const FestiveCollections = () => {
@@ -12,7 +15,6 @@ const FestiveCollections = () => {
     const fetchFestiveProducts = async () => {
       setLoading(true);
       try {
-        // Find the ID for the 'Diwali' festival (case-insensitive)
         const { data: festivalData, error: festivalError } = await supabase
           .from("festivals")
           .select("id")
@@ -25,7 +27,6 @@ const FestiveCollections = () => {
           console.warn("Festival fetch error:", festivalError.message);
         }
 
-        // If Diwali found, fetch its products
         if (festivalData?.id) {
           const { data: diwaliProducts, error: diwaliError } = await supabase
             .from("products")
@@ -38,17 +39,15 @@ const FestiveCollections = () => {
           combinedProducts = [...(diwaliProducts as Product[])];
         }
 
-        // Fetch other festive products (non-null festival_id)
         const { data: otherFestiveProducts, error: otherError } = await supabase
           .from("products")
           .select("*, collections(name)")
           .not("festival_id", "is", null)
           .order("created_at", { ascending: false })
-          .limit(10);
+          .limit(12);
 
         if (otherError) throw otherError;
 
-        // Merge them (Diwali first, then others excluding duplicates)
         const otherFiltered = (otherFestiveProducts || []).filter(
           (p) => !combinedProducts.some((dp) => dp.id === p.id)
         );
@@ -60,7 +59,6 @@ const FestiveCollections = () => {
 
         setProducts(combinedProducts || []);
       } catch (error) {
-        // FIX: Replaced 'error: any' with a safe error handler
         if (error instanceof Error) {
           console.error("Error fetching festive products:", error.message);
         } else {
@@ -75,40 +73,45 @@ const FestiveCollections = () => {
   }, []);
 
   return (
-    <section className="relative z-10 py-10">
-      {/* Header */}
-      <div className="text-center mb-16 md:mb-20 relative">
-        <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-3xl blur-2xl"></div>
-        <div className="relative">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900">
+    <div className="relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-hand text-2xl font-bold text-[#D97706] block mb-0.5">
+            celebrate the season
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-extrabold text-[#0F172A]">
             Festive Specials
           </h2>
-          <p className="mt-2 text-slate-600">
-            Explore curated products for every celebration and festival!
+          <p className="mt-1.5 text-sm sm:text-base text-[#526058]">
+            Curated pieces for celebrations, rituals, and seasonal gifting.
           </p>
         </div>
+        <Link
+          to="/festive-specials"
+          className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-white text-sm font-display font-bold text-[#15803D] shadow-[var(--shadow-card)] hover:bg-[#DCFCE7] transition-colors flex-shrink-0 self-start sm:self-auto"
+        >
+          <span>View festive editions</span>
+          <ArrowRight size={16} />
+        </Link>
       </div>
 
-      {/* Product Scroller */}
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-        <div className="flex overflow-x-auto space-x-4 pb-4 px-4 sm:px-6 lg:px-8 scrollbar-hide">
-          {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-48 md:w-56">
-                  <SkeletonCard />
-                </div>
-              ))
-            : products.map((product) => (
-                <div
-                  key={product.id}
-                  className="flex-shrink-0 w-48 md:w-56 h-full flex"
-                >
-                  <ProductCard product={product} />
-                </div>
-              ))}
-        </div>
-      </div>
-    </section>
+      <HorizontalFadeScroll>
+        {loading
+          ? Array.from({ length: 12 }).map((_, i) => (
+              <div key={i} className="flex-shrink-0 w-52 sm:w-56 lg:w-auto">
+                <SkeletonCard />
+              </div>
+            ))
+          : products.slice(0, 12).map((product) => (
+              <div
+                key={product.id}
+                className="flex-shrink-0 w-52 sm:w-56 lg:w-auto flex"
+              >
+                <ProductCard product={product} />
+              </div>
+            ))}
+      </HorizontalFadeScroll>
+    </div>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Heart, Star, Zap } from "lucide-react";
+import { Heart, Star, Zap, ArrowUpRight } from "lucide-react";
 import { useCart } from "../hooks/useCart";
 import { Product } from "../context/cart-context";
 import { useUser } from "../hooks/useUser";
@@ -57,19 +57,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
         <Star
           key={`full-${i}`}
           size={starSize}
-          className="text-amber-400 fill-amber-400"
+          className="text-[#D97706] fill-[#D97706]"
         />
       );
     }
     if (partialStarFill > 0 && fullStars < totalStars) {
       stars.push(
         <div key="partial" className="relative">
-          <Star size={starSize} className="text-gray-300" />
+          <Star size={starSize} className="text-[#EDF1EA] fill-[#EDF1EA]" />
           <div
             className="absolute top-0 left-0 h-full overflow-hidden"
             style={{ width: `${partialStarFill}%` }}
           >
-            <Star size={starSize} className="text-amber-400 fill-amber-400" />
+            <Star size={starSize} className="text-[#D97706] fill-[#D97706]" />
           </div>
         </div>
       );
@@ -77,15 +77,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
     const emptyStars = totalStars - stars.length;
     for (let i = 0; i < emptyStars; i++) {
       stars.push(
-        <Star key={`empty-${i}`} size={starSize} className="text-gray-300" />
+        <Star
+          key={`empty-${i}`}
+          size={starSize}
+          className="text-[#EDF1EA] fill-[#EDF1EA]"
+        />
       );
     }
     return stars;
   };
 
   return (
-    <div className="flex flex-col h-full w-full bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-      <div className="relative flex-shrink-0 w-full group overflow-hidden rounded-t-2xl aspect-square">
+    <div className="flex flex-col h-full w-full bg-white rounded-xl overflow-hidden shadow-[var(--shadow-card)] transition-all duration-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] active:scale-[0.99]">
+      <div className="relative flex-shrink-0 w-full group overflow-hidden bg-[#EDF1EA] aspect-square">
         <a
           href={product.affiliate_link}
           target="_blank"
@@ -95,17 +99,17 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
           <img
             alt={product.name}
             src={product.image}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </a>
 
         <div className="absolute top-3 right-3 flex flex-col gap-2">
           <button
             onClick={handleWishlistClick}
-            className={`p-2 rounded-full shadow-md transition-all duration-200 cursor-pointer ${
+            className={`w-12 h-12 rounded-full transition-all duration-200 flex items-center justify-center cursor-pointer shadow-[var(--shadow-card)] ${
               inWishlist && user
-                ? "bg-red-500 text-white hover:bg-red-600"
-                : "bg-white text-gray-600 hover:bg-gray-100"
+                ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
+                : "bg-white text-[#526058] hover:bg-[#DCFCE7] hover:text-[#15803D]"
             }`}
             aria-label={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
           >
@@ -118,34 +122,34 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
         </div>
 
         {tag && (
-          <div className="absolute top-3 left-3 bg-amber-400/90 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-x-1 shadow-sm">
-            {tag === "Trending" && <Zap size={12} />}
+          <div className="absolute top-3 left-3 bg-[#FEF3C7] text-[#D97706] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-x-1">
+            {tag === "Trending" && <Zap size={13} />}
             <span>{tag}</span>
           </div>
         )}
       </div>
 
-      <div className="flex flex-col flex-grow p-2 sm:p-4">
+      <div className="flex flex-col flex-grow p-[18px]">
         <div className="flex-shrink-0">
           {product.collections?.name && (
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide truncate">
+            <span className="inline-block text-[11px] font-bold text-[#15803D] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full truncate max-w-full">
               {product.collections.name}
-            </p>
+            </span>
           )}
           <h3
-            className="text-sm font-normal text-slate-900 mt-1 min-h-[2.5rem] line-clamp-2 text"
+            className="text-sm font-semibold text-[#0F172A] mt-2 min-h-[2.5rem] line-clamp-2 leading-snug"
             title={product.name}
           >
             {product.name}
           </h3>
         </div>
         <div className="flex-grow" />
-        <div className="flex-shrink-0">
-          <div className="h-[20px] mt-1">
+        <div className="flex-shrink-0 pt-2">
+          <div className="h-[18px]">
             {product.rating && product.rating > 0 && (
               <div className="flex items-center gap-1">
                 {renderStars()}
-                <span className="text-xs text-gray-600 font-semibold ml-1">
+                <span className="font-metric text-xs text-[#526058] font-bold ml-1">
                   {product.rating.toFixed(1)}
                 </span>
               </div>
@@ -153,22 +157,23 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
           </div>
           <div className="mt-2">
             {product.price && (
-              <p className="text-lg sm:text-xl font-semibold text-slate-700 flex items-baseline">
+              <p className="font-metric text-lg sm:text-xl font-bold text-[#0F172A] flex items-baseline">
                 ₹{product.price}
-                <span className="ml-1 text-[9px] text-gray-500 font-normal whitespace-nowrap">
+                <span className="font-sans ml-1.5 text-[10px] text-[#526058] font-normal whitespace-nowrap">
                   (price may vary)
                 </span>
               </p>
             )}
           </div>
-          <div className="mt-3 sm:mt-4">
+          <div className="mt-3">
             <a
               href={product.affiliate_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full text-center text-xs font-bold text-white bg-slate-800 py-2 px-2 sm:py-2.5 sm:px-3 rounded-lg hover:bg-slate-900 transition-all shadow-md hover:shadow-lg"
+              className="flex items-center justify-center gap-1.5 w-full min-h-[48px] text-center text-xs font-display font-bold text-white bg-[#15803D] px-4 rounded-lg hover:bg-[#166534] transition-colors"
             >
-              View on Amazon
+              <span>View on Amazon</span>
+              <ArrowUpRight size={15} />
             </a>
           </div>
         </div>

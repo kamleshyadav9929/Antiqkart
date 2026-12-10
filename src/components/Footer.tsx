@@ -3,86 +3,97 @@ import { Instagram, Youtube, Send } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-800 text-gray-300 mt-16">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 gap-x-8">
+    <footer className="bg-[#EDF1EA] text-[#526058] mt-16">
+      <div className="w-full px-3 sm:px-5 lg:px-6 pt-14 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 gap-x-8 pb-12">
           <div className="lg:col-span-5">
-            <Link to="/" className="inline-block mb-4">
+            <Link to="/" className="inline-flex items-center gap-2.5 mb-3">
               <img
                 src="/logo.png"
                 alt="AntiqKart Logo"
-                className="h-10 w-10 rounded-full"
+                className="h-9 w-9 rounded-full object-cover"
               />
+              <span className="text-xl font-display font-extrabold text-[#0F172A] tracking-tight">
+                AntiqKart
+              </span>
             </Link>
-            <p className="text-gray-400 text-sm max-w-sm mb-6">
-              Discover timeless antiques and curated collections from across
-              India, connecting you to the heart of authentic craftsmanship.
+            <p className="text-[#526058] text-sm leading-relaxed max-w-sm mb-6">
+              Curated Indian handicrafts, antiques, and regional artistry
+              sourced from master workshops across India.
             </p>
-            <h3 className="text-white font-semibold tracking-wider text-sm mb-4">
-              Join Our Journey
-            </h3>
-            <form className="flex items-center gap-2 max-w-sm">
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex items-center gap-2 max-w-sm bg-white rounded-xl p-1.5 shadow-[var(--shadow-card)]"
+            >
               <input
                 type="email"
-                placeholder="Your email address"
-                className="w-full px-4 py-2.5 bg-slate-700/60 border border-slate-600 rounded-md text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+                placeholder="Join our newsletter..."
+                className="w-full px-3 py-2 bg-transparent text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none"
                 aria-label="Email address"
               />
               <button
                 type="submit"
-                className="flex-shrink-0 bg-amber-500 text-white p-3 rounded-md hover:bg-amber-600 transition-colors"
+                className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#15803D] text-white hover:bg-[#166534] transition-colors flex items-center justify-center cursor-pointer"
                 aria-label="Subscribe to newsletter"
               >
-                <Send size={18} />
+                <Send size={16} />
               </button>
             </form>
           </div>
 
-          <div className="hidden lg:block lg:col-span-1"></div>
+          <div className="hidden lg:block lg:col-span-1" />
 
           <div className="lg:col-span-6">
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
               <div>
-                <h3 className="text-white font-semibold tracking-wider text-sm mb-4">
+                <h3 className="text-[#0F172A] font-display font-bold text-sm mb-4">
                   Explore
                 </h3>
-                <ul className="space-y-3 text-sm">
+                <ul className="space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/shop"
-                      className="hover:text-amber-400 transition-colors"
+                      className="hover:text-[#15803D] transition-colors"
                     >
-                      Shop
+                      Shop All
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/states"
-                      className="hover:text-amber-400 transition-colors"
+                      className="hover:text-[#15803D] transition-colors"
                     >
-                      States
+                      States of India
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/collections"
-                      className="hover:text-amber-400 transition-colors"
+                      className="hover:text-[#15803D] transition-colors"
                     >
                       Collections
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/festive-specials"
+                      className="hover:text-[#15803D] transition-colors"
+                    >
+                      Festive Specials
                     </Link>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-white font-semibold tracking-wider text-sm mb-4">
+                <h3 className="text-[#0F172A] font-display font-bold text-sm mb-4">
                   Company
                 </h3>
-                <ul className="space-y-3 text-sm">
+                <ul className="space-y-2.5 text-sm">
                   <li>
                     <Link
                       to="/about"
-                      className="hover:text-amber-400 transition-colors"
+                      className="hover:text-[#15803D] transition-colors"
                     >
                       About Us
                     </Link>
@@ -90,49 +101,61 @@ const Footer = () => {
                   <li>
                     <Link
                       to="/contact"
-                      className="hover:text-amber-400 transition-colors"
+                      className="hover:text-[#15803D] transition-colors"
                     >
                       Contact Us
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/privacy-policy"
+                      className="hover:text-[#15803D] transition-colors"
+                    >
+                      Privacy Policy
                     </Link>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-white font-semibold tracking-wider text-sm mb-4">
+                <h3 className="text-[#0F172A] font-display font-bold text-sm mb-4">
                   Follow Us
                 </h3>
-                <div className="flex space-x-3">
+                <div className="flex gap-2.5">
                   <a
                     href="#"
-                    className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-amber-500 transition-colors"
+                    className="w-10 h-10 rounded-full bg-white text-[#526058] hover:bg-[#15803D] hover:text-white shadow-[var(--shadow-card)] transition-colors flex items-center justify-center"
                     aria-label="Instagram"
                   >
-                    <Instagram size={20} />
+                    <Instagram size={17} />
                   </a>
                   <a
                     href="#"
-                    className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-amber-500 transition-colors"
+                    className="w-10 h-10 rounded-full bg-white text-[#526058] hover:bg-[#15803D] hover:text-white shadow-[var(--shadow-card)] transition-colors flex items-center justify-center"
                     aria-label="Youtube"
                   >
-                    <Youtube size={20} />
+                    <Youtube size={17} />
                   </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="bg-slate-900 py-4">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row justify-between items-center text-center text-xs text-gray-400">
-          <p>© {new Date().getFullYear()} AntiqKart. All rights reserved.</p>
-          <div className="flex gap-x-4 mt-2 sm:mt-0">
-            <Link to="/privacy-policy" className="hover:text-amber-400">
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center text-center text-xs text-[#526058] gap-2">
+          <p>&copy; {new Date().getFullYear()} AntiqKart. All rights reserved.</p>
+          <div className="flex gap-x-5">
+            <Link
+              to="/privacy-policy"
+              className="hover:text-[#15803D] transition-colors"
+            >
               Privacy Policy
             </Link>
-            <Link to="#" className="hover:text-amber-400">
-              Terms of Service
+            <Link
+              to="/contact"
+              className="hover:text-[#15803D] transition-colors"
+            >
+              Support
             </Link>
           </div>
         </div>

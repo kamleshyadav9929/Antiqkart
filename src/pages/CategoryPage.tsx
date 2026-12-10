@@ -24,7 +24,6 @@ const CategoryPage = () => {
 
     const fetchProducts = async () => {
       setLoading(true);
-      // FIX: Select all fields ('*') to ensure the data matches the Product type
       const { data, error } = await supabase
         .from("products")
         .select("*")
@@ -48,12 +47,12 @@ const CategoryPage = () => {
   );
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
       <Navbar />
-      <main className="py-12">
+      <main className="flex-grow py-12">
         <Layout>
-          <div className="flex justify-between items-center mb-8">
-            <h1 className="text-4xl md:text-5xl font-serif font-semibold text-gray-900">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-[#0F172A]">
               {categoryName}
             </h1>
             <div className="w-full max-w-xs">
@@ -63,22 +62,22 @@ const CategoryPage = () => {
                   placeholder="Search products..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-slate-800"
+                  className="w-full pl-10 pr-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14"
                 />
-                <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                  <Search size={20} />
+                <div className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-[#526058]">
+                  <Search size={18} />
                 </div>
               </div>
             </div>
           </div>
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {Array.from({ length: 12 }).map((_, index) => (
                 <SkeletonCard key={index} />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -87,7 +86,7 @@ const CategoryPage = () => {
         </Layout>
       </main>
       <Footer />
-    </>
+    </div>
   );
 };
 
