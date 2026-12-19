@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
+import SEO from "../components/SEO";
 import { MapPin, Layers, Package } from "lucide-react";
 
 interface SearchResult {
@@ -99,6 +100,12 @@ const SearchPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={query ? `Search results for "${query}"` : "Search Crafts"}
+        description="Search authentic Indian handicrafts, regional art, collections, and state specialties on AntiqKart."
+        canonicalPath="/search"
+        noindex
+      />
       <Navbar />
       <main className="flex-grow py-12">
         <Layout>

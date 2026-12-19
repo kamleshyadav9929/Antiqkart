@@ -2,11 +2,22 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd } from "../config/site";
 import { Hand, Heart, Gem, ArrowRight } from "lucide-react";
 
 const AboutUsPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title="About AntiqKart — Curating Indian Craftsmanship"
+        description="Learn how AntiqKart discovers, vets, and curates authentic Indian handicrafts, regional art, and timeless antiques from artisans across India."
+        canonicalPath="/about"
+        jsonLd={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       <Navbar />
       <main className="flex-grow">
         <Layout>

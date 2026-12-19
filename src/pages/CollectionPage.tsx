@@ -4,6 +4,8 @@ import { supabase } from "../lib/supabaseClient";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, toAbsoluteUrl } from "../config/site";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import { Product } from "../context/cart-context";
@@ -67,8 +69,38 @@ const CollectionPage: React.FC = () => {
     fetchCollectionAndProducts();
   }, [collectionName]);
 
+  const readableCollection =
+    collection?.name ||
+    (collectionName
+      ? collectionName
+          .replace(/-/g, " ")
+          .replace(/\b\w/g, (l) => l.toUpperCase())
+      : "Collection");
+  const canonicalPath = collectionName
+    ? `/collections/${collectionName}`
+    : "/collections";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={`${readableCollection} Collection — Indian Handicrafts`}
+        description={`Shop curated ${readableCollection} pieces handcrafted by Indian artisans. Discover timeless decor, gifts, and heritage collectibles.`}
+        canonicalPath={canonicalPath}
+        image={collection?.image}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: `${readableCollection} Collection`,
+            url: toAbsoluteUrl(canonicalPath),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Collections", path: "/collections" },
+            { name: readableCollection, path: canonicalPath },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-grow py-12 md:py-16">
         <Layout>

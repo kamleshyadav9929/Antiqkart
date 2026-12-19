@@ -2,12 +2,23 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd } from "../config/site";
 
 const PrivacyPolicyPage = () => {
   const lastUpdated = "September 28, 2025";
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title="Privacy Policy"
+        description="Read AntiqKart's privacy policy, data handling practices, and Amazon Associates affiliate disclosure."
+        canonicalPath="/privacy-policy"
+        jsonLd={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
       <Navbar />
       <main className="flex-grow">
         <Layout>

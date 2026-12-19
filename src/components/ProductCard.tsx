@@ -93,7 +93,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
         <a
           href={product.affiliate_link}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="sponsored noopener noreferrer"
           className="block w-full h-full"
         >
           <img
@@ -169,7 +169,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, tag }) => {
             <a
               href={product.affiliate_link}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               className="flex items-center justify-center gap-1.5 w-full min-h-[48px] text-center text-xs font-display font-bold text-white bg-[#15803D] px-4 rounded-lg hover:bg-[#166534] transition-colors"
             >
               <span>View on Amazon</span>

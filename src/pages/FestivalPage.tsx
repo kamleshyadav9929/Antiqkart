@@ -3,6 +3,8 @@ import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, toAbsoluteUrl } from "../config/site";
 import { supabase } from "../lib/supabaseClient";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
@@ -59,8 +61,36 @@ const FestivalPage = () => {
     fetchFestivalData();
   }, [slug]);
 
+  const readableFestival =
+    festival?.name ||
+    (slug
+      ? slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
+      : "Festive Specials");
+  const canonicalPath = slug
+    ? `/festive-specials/${slug}`
+    : "/festive-specials";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={`${readableFestival} — Festive Handicrafts & Gifts`}
+        description={`Celebrate ${readableFestival} with curated Indian handicrafts, festive home decor, brassware, and thoughtful artisan gifts.`}
+        canonicalPath={canonicalPath}
+        image={festival?.banner_image}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: readableFestival,
+            url: toAbsoluteUrl(canonicalPath),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Festive Specials", path: "/festive-specials" },
+            { name: readableFestival, path: canonicalPath },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-grow">
         <Layout>

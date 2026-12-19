@@ -5,6 +5,8 @@ import SkeletonCard from "../components/SkeletonCard";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, toAbsoluteUrl } from "../config/site";
 import {
   SlidersHorizontal,
   X,
@@ -284,6 +286,23 @@ const ShopPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title="Shop Authentic Indian Handicrafts & Antiques"
+        description="Filter and discover handcrafted Indian home decor, brassware, paintings, textiles, and antiques by state, collection, and price range."
+        canonicalPath="/shop"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Shop Indian Handicrafts & Antiques",
+            url: toAbsoluteUrl("/shop"),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/shop" },
+          ]),
+        ]}
+      />
       <Navbar />
       <div className="flex-grow bg-[#F6F7F2]">
         <Layout>

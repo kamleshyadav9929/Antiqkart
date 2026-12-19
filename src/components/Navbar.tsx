@@ -288,11 +288,13 @@ const Navbar = () => {
           <nav className="relative flex items-center justify-between h-16 px-4 sm:px-6">
             <div className="flex items-center gap-3">
               <Link to="/" className="flex items-center gap-2.5 group">
-                <img
-                  src="/logo.png"
-                  alt="AntiqKart Logo"
-                  className="h-10 w-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                <span className="h-11 w-11 rounded-full bg-white p-0.5 shadow-[var(--shadow-card)] flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                  <img
+                    src="/logo.png"
+                    alt="AntiqKart Logo"
+                    className="h-full w-full rounded-full object-cover scale-110"
+                  />
+                </span>
                 <span className="text-xl md:text-2xl font-display font-extrabold text-[#0F172A] tracking-tight">
                   AntiqKart
                 </span>

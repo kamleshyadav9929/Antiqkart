@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import Layout from "../components/Layout";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
+import SEO from "../components/SEO";
 import { ShoppingBag, ArrowRight } from "lucide-react";
 
 const CartPage = () => {
@@ -12,6 +13,12 @@ const CartPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title="Your Wishlist"
+        description="View your saved Indian handicrafts and antiques on AntiqKart."
+        canonicalPath="/cart"
+        noindex
+      />
       <Navbar />
       <main className="flex-grow">
         <Layout>

@@ -8,11 +8,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 gap-x-8 pb-12">
           <div className="lg:col-span-5">
             <Link to="/" className="inline-flex items-center gap-2.5 mb-3">
-              <img
-                src="/logo.png"
-                alt="AntiqKart Logo"
-                className="h-9 w-9 rounded-full object-cover"
-              />
+              <span className="h-10 w-10 rounded-full bg-white p-0.5 shadow-[var(--shadow-card)] flex items-center justify-center overflow-hidden">
+                <img
+                  src="/logo.png"
+                  alt="AntiqKart Logo"
+                  className="h-full w-full rounded-full object-cover scale-110"
+                />
+              </span>
               <span className="text-xl font-display font-extrabold text-[#0F172A] tracking-tight">
                 AntiqKart
               </span>

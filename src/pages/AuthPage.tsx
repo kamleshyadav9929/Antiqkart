@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
 import { supabase } from "../lib/supabaseClient";
+import SEO from "../components/SEO";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 const AuthPage = () => {
@@ -119,13 +120,21 @@ const AuthPage = () => {
   // Render a beautiful custom auth form
   return (
     <div className="min-h-screen bg-[#F6F7F2] flex items-center justify-center p-4">
+      <SEO
+        title={isSignUp ? "Create Account" : "Sign In"}
+        description="Sign in or create an AntiqKart account to save your favorite Indian handicrafts."
+        canonicalPath="/auth"
+        noindex
+      />
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <img
-            src="/logo.png"
-            alt="AntiqKart"
-            className="mx-auto w-14 h-14 rounded-full object-cover shadow-[var(--shadow-card)] mb-4"
-          />
+          <div className="mx-auto w-16 h-16 rounded-full bg-white p-0.5 shadow-[var(--shadow-card)] flex items-center justify-center overflow-hidden mb-4">
+            <img
+              src="/logo.png"
+              alt="AntiqKart"
+              className="w-full h-full rounded-full object-cover scale-110"
+            />
+          </div>
           <span className="font-hand text-2xl font-bold text-[#15803D] block">
             {isSignUp ? "join the community" : "welcome back"}
           </span>

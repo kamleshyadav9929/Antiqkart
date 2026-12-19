@@ -11,6 +11,8 @@ import NewArrivals from "../components/NewArrivals";
 import ArtisanSpotlight from "../components/ArtisanSpotlight";
 import HomePageNav from "../components/HomePageNav";
 import GsapSection from "../components/GsapSection";
+import SEO from "../components/SEO";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "../config/site";
 
 const Homepage = () => {
   const Section = ({
@@ -29,6 +31,11 @@ const Homepage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={DEFAULT_TITLE}
+        description={DEFAULT_DESCRIPTION}
+        canonicalPath="/"
+      />
       <Navbar />
       <main className="flex-grow">
         <Hero />

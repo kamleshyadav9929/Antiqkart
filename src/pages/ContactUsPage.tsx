@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd } from "../config/site";
 import { supabase } from "../lib/supabaseClient";
 import { Mail, Phone, Send, CheckCircle2, ExternalLink } from "lucide-react";
 
@@ -64,6 +66,15 @@ const ContactUsPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F6F7F2]">
+      <SEO
+        title="Contact Us — Get In Touch"
+        description="Questions, feedback, artisan features, or gifting inquiries? Contact the AntiqKart team via email, phone, or our message form."
+        canonicalPath="/contact"
+        jsonLd={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ])}
+      />
       <Navbar />
       <main className="flex-grow flex items-center">
         <Layout>

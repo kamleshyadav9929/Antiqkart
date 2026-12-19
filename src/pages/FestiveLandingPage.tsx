@@ -4,6 +4,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
 import { supabase } from "../lib/supabaseClient";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, toAbsoluteUrl } from "../config/site";
 import { ArrowRight } from "lucide-react";
 
 interface Festival {
@@ -62,6 +64,23 @@ const FestiveLandingPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title="Festive Specials & Indian Gift Collections"
+        description="Shop curated festive handicrafts, Diwali decor, brass diyas, pooja essentials, and seasonal gifts inspired by Indian celebrations."
+        canonicalPath="/festive-specials"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Festive Collections",
+            url: toAbsoluteUrl("/festive-specials"),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Festive Specials", path: "/festive-specials" },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-grow">
         <Layout>

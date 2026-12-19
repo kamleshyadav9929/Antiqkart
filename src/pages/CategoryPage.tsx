@@ -5,6 +5,8 @@ import SkeletonCard from "../components/SkeletonCard";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, slugify, toAbsoluteUrl } from "../config/site";
 import { Search } from "lucide-react";
 import { Product } from "../context/cart-context";
 
@@ -46,8 +48,30 @@ const CategoryPage = () => {
     product.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const canonicalPath = categoryName
+    ? `/category/${slugify(categoryName)}`
+    : "/shop";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={`${categoryName || "Category"} — Indian Handicrafts`}
+        description={`Shop curated ${categoryName || "handcrafted"} Indian decor, antiques, and artisan-made treasures on AntiqKart.`}
+        canonicalPath={canonicalPath}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: categoryName || "Category",
+            url: toAbsoluteUrl(canonicalPath),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/shop" },
+            { name: categoryName || "Category", path: canonicalPath },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-grow py-12">
         <Layout>

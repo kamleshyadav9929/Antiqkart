@@ -6,6 +6,8 @@ import SkeletonCard from "../components/SkeletonCard";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import { buildBreadcrumbJsonLd, toAbsoluteUrl } from "../config/site";
 import { Product } from "../context/cart-context";
 
 interface State {
@@ -44,8 +46,36 @@ const StatePage: React.FC = () => {
     fetchStateAndProducts();
   }, [stateName]);
 
+  const readableState =
+    state?.name ||
+    (stateName
+      ? stateName
+          .replace(/-/g, " ")
+          .replace(/\b\w/g, (l) => l.toUpperCase())
+      : "Indian State");
+  const canonicalPath = stateName ? `/states/${stateName}` : "/states";
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F7F2]">
+      <SEO
+        title={`${readableState} Handicrafts & Regional Art`}
+        description={`Explore authentic ${readableState} handicrafts, traditional art, textiles, and antiques curated from local artisans on AntiqKart.`}
+        canonicalPath={canonicalPath}
+        image={state?.image}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: `${readableState} Handicrafts`,
+            url: toAbsoluteUrl(canonicalPath),
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "States", path: "/states" },
+            { name: readableState, path: canonicalPath },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-grow py-10 md:py-14">
         <Layout>

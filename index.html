@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AntiqKart - Curated Indian Handicrafts</title>
+    <meta name="theme-color" content="#15803D" />
+    <title>AntiqKart — Curated Indian Handicrafts, Antiques &amp; Regional Art</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,26 +16,46 @@
 
     <meta
       name="description"
-      content="Discover and buy authentic Indian handicrafts, antiques, and art directly from artisans. Explore a wide range of products from different states of India."
+      content="Discover and shop authentic Indian handicrafts, brassware, antiques, textiles, and festive decor curated from master artisans across every state of India."
     />
     <meta
       name="keywords"
-      content="indian handicrafts, antiques, indian art, handmade, artisan products, buy online"
+      content="indian handicrafts, indian antiques, handmade decor, artisan products, regional art india, brassware, madhubani, festive gifts india"
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://antiqkart.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AntiqKart" />
+    <meta property="og:locale" content="en_IN" />
     <meta
       property="og:title"
-      content="AntiqKart - Curated Indian Handicrafts"
+      content="AntiqKart — Curated Indian Handicrafts, Antiques &amp; Regional Art"
     />
     <meta
       property="og:description"
-      content="Discover and buy authentic Indian handicrafts, antiques, and art directly from artisans. Explore a wide range of products from different states of India."
+      content="Discover and shop authentic Indian handicrafts, brassware, antiques, textiles, and festive decor curated from master artisans across every state of India."
     />
     <meta
       property="og:image"
-      content="https://antiqkart.netlify.app/logo.png"
+      content="https://antiqkart.netlify.app/hero.jpg"
     />
-    <meta property="og:url" content="https://antiqkart.netlify.app" />
+    <meta property="og:url" content="https://antiqkart.netlify.app/" />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AntiqKart — Curated Indian Handicrafts, Antiques &amp; Regional Art"
+    />
+    <meta
+      name="twitter:description"
+      content="Discover and shop authentic Indian handicrafts, brassware, antiques, textiles, and festive decor curated from master artisans across every state of India."
+    />
+    <meta
+      name="twitter:image"
+      content="https://antiqkart.netlify.app/hero.jpg"
+    />
+
     <link
       rel="sitemap"
       type="application/xml"
@@ -45,9 +66,51 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' https: data:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://zmxlgirlgejkekqvwfgh.supabase.co;"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "AntiqKart",
+            "url": "https://antiqkart.netlify.app/",
+            "logo": "https://antiqkart.netlify.app/logo.png",
+            "description": "Curated Indian handicrafts, antiques, and regional artistry sourced from master workshops across India."
+          },
+          {
+            "@type": "WebSite",
+            "name": "AntiqKart",
+            "url": "https://antiqkart.netlify.app/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://antiqkart.netlify.app/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <header>
+        <h1>AntiqKart — Curated Indian Handicrafts &amp; Antiques</h1>
+        <p>
+          Discover authentic Indian handicrafts, brassware, textiles, regional
+          art, and festive decor sourced from artisans across India.
+        </p>
+        <nav>
+          <a href="/shop">Shop All</a> |
+          <a href="/states">States of India</a> |
+          <a href="/collections">Collections</a> |
+          <a href="/festive-specials">Festive Specials</a> |
+          <a href="/about">About Us</a> |
+          <a href="/contact">Contact Us</a>
+        </nav>
+      </header>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
