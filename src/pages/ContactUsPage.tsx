@@ -1,10 +1,67 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Layout from "../components/Layout";
-import { Mail, Phone, Send } from "lucide-react";
+import { supabase } from "../lib/supabaseClient";
+import { Mail, Phone, Send, CheckCircle2, ExternalLink } from "lucide-react";
+
+const SUPPORT_EMAIL = "9929raoyadav6@gmail.com";
 
 const ContactUsPage = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sent" | "mailto">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(
+      `AntiqKart Inquiry from ${name.trim() || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+    );
+    return `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setErrorMsg("Please fill in your name, email address, and message.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("contact_messages").insert([
+        {
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        },
+      ]);
+
+      if (error) {
+        // Fallback to user's email client if contact_messages table is not configured
+        window.location.href = buildMailtoUrl();
+        setStatus("mailto");
+      } else {
+        setStatus("sent");
+        setName("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      window.location.href = buildMailtoUrl();
+      setStatus("mailto");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F6F7F2]">
       <Navbar />
@@ -30,8 +87,8 @@ const ContactUsPage = () => {
                   <InfoCard
                     icon={<Mail size={20} />}
                     title="Email Us"
-                    content="9929raoyadav6@gmail.com"
-                    link="mailto:9929raoyadav6@gmail.com"
+                    content={SUPPORT_EMAIL}
+                    link={`mailto:${SUPPORT_EMAIL}`}
                   />
                   <InfoCard
                     icon={<Phone size={20} />}
@@ -42,65 +99,114 @@ const ContactUsPage = () => {
                 </div>
 
                 <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-[var(--shadow-card)]">
-                  <form
-                    onSubmit={(e) => e.preventDefault()}
-                    className="space-y-4"
-                  >
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="block text-xs font-bold text-[#0F172A] mb-1.5"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
-                        placeholder="John Doe"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block text-xs font-bold text-[#0F172A] mb-1.5"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
-                        placeholder="you@example.com"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="message"
-                        className="block text-xs font-bold text-[#0F172A] mb-1.5"
-                      >
-                        Message
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={4}
-                        className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
-                        placeholder="Your message..."
-                      />
-                    </div>
-                    <div>
+                  {status === "sent" ? (
+                    <div className="text-center py-6 space-y-3">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-[#DCFCE7] text-[#15803D] flex items-center justify-center">
+                        <CheckCircle2 size={24} />
+                      </div>
+                      <h2 className="text-xl font-display font-bold text-[#0F172A]">
+                        Message Sent
+                      </h2>
+                      <p className="text-sm text-[#526058]">
+                        Thank you for reaching out. We&rsquo;ll get back to you
+                        soon.
+                      </p>
                       <button
-                        type="submit"
-                        className="w-full min-h-[52px] inline-flex items-center justify-center gap-x-2 px-5 bg-[#15803D] text-white font-display font-bold rounded-[18px] hover:bg-[#166534] transition-colors text-sm cursor-pointer"
+                        type="button"
+                        onClick={() => setStatus("idle")}
+                        className="mt-2 min-h-[44px] px-5 rounded-[18px] bg-[#EDF1EA] text-[#15803D] text-sm font-display font-bold hover:bg-[#DCFCE7] transition-colors cursor-pointer"
                       >
-                        <span>Send Message</span>
-                        <Send size={16} />
+                        Send Another Message
                       </button>
                     </div>
-                  </form>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      {errorMsg && (
+                        <div className="p-3.5 rounded-[18px] bg-[#FEE2E2] text-[#DC2626] text-sm font-medium">
+                          {errorMsg}
+                        </div>
+                      )}
+                      {status === "mailto" && (
+                        <div className="p-3.5 rounded-[18px] bg-[#DCFCE7] text-[#15803D] text-sm space-y-2">
+                          <p className="font-semibold">
+                            Your email app should open with your message ready to
+                            send.
+                          </p>
+                          <a
+                            href={buildMailtoUrl()}
+                            className="inline-flex items-center gap-1.5 font-bold underline"
+                          >
+                            <span>Click here if it didn&rsquo;t open</span>
+                            <ExternalLink size={14} />
+                          </a>
+                        </div>
+                      )}
+                      <div>
+                        <label
+                          htmlFor="name"
+                          className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Full Name
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          name="name"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
+                          placeholder="Your name"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Email Address
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
+                          placeholder="you@example.com"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="message"
+                          className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Message
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          rows={4}
+                          required
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          className="w-full px-4 py-3 bg-[#EDF1EA] rounded-[18px] text-sm text-[#0F172A] placeholder-[#526058] focus:outline-none focus:ring-[3px] focus:ring-[#15803D]/14 transition"
+                          placeholder="Your message..."
+                        />
+                      </div>
+                      <div>
+                        <button
+                          type="submit"
+                          disabled={submitting}
+                          className="w-full min-h-[52px] inline-flex items-center justify-center gap-x-2 px-5 bg-[#15803D] text-white font-display font-bold rounded-[18px] hover:bg-[#166534] disabled:opacity-60 transition-colors text-sm cursor-pointer"
+                        >
+                          <span>{submitting ? "Sending..." : "Send Message"}</span>
+                          <Send size={16} />
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>

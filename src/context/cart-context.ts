@@ -5,6 +5,8 @@ export interface Product {
   name: string;
   image: string;
   price?: number;
+  asin?: string;
+  price_updated_at?: string;
   affiliate_link: string;
   rating?: number;
   collections?: { name: string } | null;

@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { supabase } from "../lib/supabaseClient";
 import { Product } from "../context/cart-context";
-import { motion } from "framer-motion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface Story {
   id: number;
@@ -36,6 +40,35 @@ const ArtisanSpotlight: React.FC = () => {
   const [story, setStory] = useState<Story | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const spotlightRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        !story ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+
+      gsap.fromTo(
+        ".spotlight-card",
+        { y: 36, scale: 0.97, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: spotlightRef.current,
+            start: "top 92%",
+            end: "top 58%",
+            scrub: 0.6,
+          },
+        }
+      );
+    },
+    { scope: spotlightRef, dependencies: [story] }
+  );
 
   useEffect(() => {
     const fetchStoryData = async () => {
@@ -106,14 +139,8 @@ const ArtisanSpotlight: React.FC = () => {
   const displayImageUrl = story.spotlight_image_url || story.image_url;
 
   return (
-    <section className="my-12 md:my-16">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        viewport={{ once: true, amount: 0.2 }}
-        className="stacked-hero-card grid lg:grid-cols-2 items-stretch text-white overflow-hidden"
-      >
+    <section ref={spotlightRef} className="my-12 md:my-16">
+      <div className="spotlight-card stacked-hero-card grid lg:grid-cols-2 items-stretch text-white overflow-hidden">
         <div className="w-full h-72 sm:h-96 lg:h-auto lg:min-h-[520px] relative overflow-hidden">
           {displayImageUrl && (
             <img
@@ -158,7 +185,7 @@ const ArtisanSpotlight: React.FC = () => {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

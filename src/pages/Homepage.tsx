@@ -10,6 +10,7 @@ import Footer from "../components/Footer";
 import NewArrivals from "../components/NewArrivals";
 import ArtisanSpotlight from "../components/ArtisanSpotlight";
 import HomePageNav from "../components/HomePageNav";
+import GsapSection from "../components/GsapSection";
 
 const Homepage = () => {
   const Section = ({
@@ -21,9 +22,9 @@ const Homepage = () => {
     className?: string;
     id?: string;
   }) => (
-    <section id={id} className={`py-14 md:py-20 ${className} relative`}>
+    <GsapSection id={id} className={`py-14 md:py-20 ${className} relative`}>
       <Layout>{children}</Layout>
-    </section>
+    </GsapSection>
   );
 
   return (
